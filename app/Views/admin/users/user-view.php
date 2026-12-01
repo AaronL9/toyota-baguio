@@ -32,7 +32,6 @@
             <thead class="bg-gray-50 sticky top-0 z-10">
               <tr>
                 <th scope="col" class="px-2 py-3 text-start text-xs font-medium text-gray-500 uppercase"></th>
-                <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">User No.</th>
                 <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">Name</th>
                 <th scope="col" class="px-6 py-3 text-start text-xs font-medium text-gray-500 uppercase">Username</th>
                 <th scope="col" class="px-6 py-3 text-end text-xs font-medium text-gray-500 uppercase">Action</th>
@@ -50,7 +49,6 @@
                         <span class="absolute top-1/2 start-0.5 -translate-y-1/2 size-5 bg-white rounded-full shadow-xs transition-transform duration-200 ease-in-out peer-checked:translate-x-full"></span>
                       </label>
                     </td>
-                    <td x-text="user.user_no" class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800"></td>
                     <td x-text="`${user.user_fname} ${user.user_mname ? user.user_mname + ' ' : ''}${user.user_lname}`" class="px-6 py-4 whitespace-nowrap text-sm text-gray-800"></td>
                     <td x-text="user.user_uname" class="px-6 py-4 whitespace-nowrap text-sm text-gray-800"></td>
                     <td class="px-6 py-3 whitespace-nowrap text-end text-sm font-medium">

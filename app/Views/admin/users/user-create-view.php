@@ -193,29 +193,6 @@
       </div>
     </div>
 
-    <!-- Account Status -->
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-
-      <h2 class="text-xs font-semibold uppercase text-gray-400 tracking-wider mb-5">Account Status</h2>
-
-      <label class="flex items-start gap-3 p-3 rounded-lg border border-gray-100 hover:bg-gray-50 cursor-pointer transition-colors duration-100">
-        <div class="mt-0.5">
-          <input
-            type="checkbox"
-            name="user_inactive"
-            id="user_inactive"
-            value="1"
-            <?= old('user_inactive') ? 'checked' : '' ?>
-            class="shrink-0 size-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500 cursor-pointer" />
-        </div>
-        <div>
-          <p class="text-sm font-medium text-gray-700">Set as Inactive</p>
-          <p class="text-xs text-gray-400 mt-0.5">Inactive users cannot log in to the system. You can activate them later.</p>
-        </div>
-      </label>
-
-    </div>
-
     <!-- Encoded By Info Banner -->
     <div class="flex items-center gap-3 px-4 py-3 bg-gray-50 rounded-lg border border-gray-100">
       <i class="fa-solid fa-circle-info text-gray-400 text-sm"></i>

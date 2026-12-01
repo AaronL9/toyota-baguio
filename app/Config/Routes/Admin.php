@@ -33,6 +33,9 @@ $routes->group('admin', ['filter' => 'adminlogin'], function ($routes) {
     $routes->get('cms', 'Admin\ContentManagement::index');
     $routes->get('cms/hero-section', 'Admin\ContentManagement::editHeroSection');
 
+    $routes->get('users', 'Admin\User::index');
+    $routes->get('users/create', 'Admin\User::new');
+    $routes->post('users', 'Admin\User::create');
     // $routes->get('categories', 'Admin\Category::index');
     // $routes->get('categories/new', 'Admin\Category::create');
 });

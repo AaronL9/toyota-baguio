@@ -11,7 +11,7 @@
 <div x-data="vehiclePage()">
     <!-- Main Layout -->
     <main class="flex-1 max-w-7xl mx-auto px-6 md:px-8 py-16 md:py-20">
-        <div x-data="{ activeImage: 'uploads/img/variants/<?= $cc->variant_filename ?>', isLoading: true}"
+        <div x-data="{ activeImage: 'uploads/img/variants/<?= $cc->variant_filename ?>', isLoading: true, activeName:  '<?= $cc->color_title ?>'}"
             class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start lg:items-center">
             <!-- Left: Vehicle Image -->
             <div class="w-full flex justify-center">
@@ -36,11 +36,12 @@
                     <div class="flex justify-center lg:justify-start gap-3">
                         <?php foreach ($cc->assets as $asset): ?>
                             <button
-                                @click="activeImage = 'uploads/img/variants/<?= $asset['variant_filename'] ?>'; isLoading: true;"
+                                @click="activeImage = 'uploads/img/variants/<?= $asset['variant_filename'] ?>'; isLoading: true; activeName = '<?= $asset['color_title'] ?>'"
                                 style="background-color: <?= $asset['color_hex_value'] ?>;"
                                 class="w-8 h-8 rounded-full border hover:scale-95"></button>
                         <?php endforeach; ?>
                     </div>
+                    <span x-text="activeName" class="text-black mt-2"></span>
                 </div>
 
                 <!-- Vehicle Name -->
@@ -301,7 +302,7 @@
     <!-- SweetAlert2 template: Preline accordion (popup uses customClass for container style) -->
     <template id="swal-vehicles-accordion">
         <swal-html>
-            <div class="hs-accordion-group">
+            <div class="hs-accordion-group" data-hs-accordion-always-open>
                 <template x-for="(value, index) in $store.fullSpec">
                     <div class="hs-accordion" :id="`hs-basic-heading-${index}`">
                         <button
