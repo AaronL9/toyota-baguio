@@ -5,7 +5,14 @@
 
 <?= $this->section("page") ?>
 <div class="w-full mx-auto">
-  <div x-data="UsersPage()" class="flex flex-col border min-w-full border-gray-200 rounded-lg px-5 py-5 mx-auto">
+  <div class="mb-4">
+    <h1 class="text-2xl font-bold text-gray-800">
+      Users
+    </h1>
+    <p class="text-sm text-gray-500 mt-1">Manage your user list below.</p>
+  </div>
+
+  <div x-data="UsersPage()" class="flex flex-col min-w-full py-5 mx-auto">
     <!-- Header -->
     <div class="mb-5 flex justify-between">
       <div class="relative max-w-xs">
@@ -37,14 +44,14 @@
                 <th scope="col" class="px-6 py-3 text-end text-xs font-medium text-gray-500 uppercase">Action</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100 bg-white">
 
+            <tbody class="divide-y divide-gray-100 bg-white">
               <template x-if="!loading">
                 <template x-for="user in users" :key="user.user_no">
                   <tr class="odd:bg-white even:bg-gray-100" x-bind:data-id="user.user_no">
                     <td class="px-2 py-3 whitespace-nowrap">
                       <label class="relative inline-block w-11 h-6 cursor-pointer">
-                        <input type="checkbox" class="peer sr-only">
+                        <input type="checkbox" class="peer sr-only" :checked="user.user_inactive == 0">
                         <span class="absolute inset-0 bg-gray-200 rounded-full transition-colors duration-200 ease-in-out peer-checked:bg-primary-600 peer-disabled:opacity-50 peer-disabled:pointer-events-none"></span>
                         <span class="absolute top-1/2 start-0.5 -translate-y-1/2 size-5 bg-white rounded-full shadow-xs transition-transform duration-200 ease-in-out peer-checked:translate-x-full"></span>
                       </label>

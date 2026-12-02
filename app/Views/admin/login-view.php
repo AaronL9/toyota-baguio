@@ -66,7 +66,7 @@
   </div>
 
   <footer class="bg-black text-center py-5 mt-auto">
-    <p class="text-gray-400">© Toyota Ilocos Sur. <?= date("Y") ?> All Rights Reserved</p>
+    <p class="text-gray-400">© Toyota Baguio. <?= date("Y") ?> All Rights Reserved</p>
   </footer>
 </div>
 

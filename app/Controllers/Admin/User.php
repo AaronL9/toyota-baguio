@@ -6,6 +6,7 @@ use App\Controllers\Admin\AdminBaseController;
 use App\Models\UserModel;
 use CodeIgniter\API\ResponseTrait;
 use CodeIgniter\HTTP\ResponseInterface;
+use CodeIgniter\Validation\Validation;
 
 class User extends AdminBaseController
 {
@@ -37,11 +38,67 @@ class User extends AdminBaseController
         return view('admin/users/users_create');
     }
 
+    /**
+     * 
+     *
+     * @return void
+     */
     public function create()
     {
-        $data = $this->request->getPost();
+        /** @var Validation */
+        $validation = service('validation');
 
-        print_r($data);
+        $validation->setRules(
+            [
+                'user_lname' => [
+                    'label' => 'Last Name',
+                    'rules' => 'required|min_length[2]|max_length[64]|alpha_space',
+                ],
+                'user_fname' => [
+                    'label' => 'First Name',
+                    'rules' => 'required|min_length[2]|max_length[64]|alpha_space',
+                ],
+                'user_mname' => [
+                    'label' => 'Middle Name',
+                    'rules' => 'permit_empty|min_length[2]|max_length[64]|alpha_space',
+                ],
+                'user_uname' => [
+                    'label' => 'Username',
+                    'rules' => 'required|min_length[3]|max_length[32]|alpha_numeric|is_unique[users.user_uname]',
+                    'errors' => [
+                        'is_unique' => 'The username is already taken. Please choose a different one.',
+                    ],
+                ],
+                'user_pword' => [
+                    'label' => 'Password',
+                    'rules' => 'required|min_length[8]|max_length[255]',
+                ],
+                'user_pword_confirm' => [
+                    'label' => 'Confirm Password',
+                    'rules' => 'matches[user_pword]',
+                ],
+            ]
+        );
+
+        if (! $validation->run($this->request->getPost())) {
+            foreach ($validation->getErrors() as $field => $message) {
+                session()->setFlashdata("errors.{$field}", $message);
+            }
+
+            return redirect()->back()->withInput();
+        }
+
+        $validatedData = $validation->getValidated();
+
+        $validatedData['user_pword'] = password_hash($validatedData['user_pword'], PASSWORD_DEFAULT);
+        $validatedData['user_encode_date'] = session()->get('user_no');
+        $validatedData['user_encode_date'] = date('Y-m-d H:i:s');
+
+        $model = model(UserModel::class);
+        $model->insert($validatedData);
+
+        // pretty_print($validatedData);
+        return redirect()->to('/admin/users')->with('success', 'User created successfully.');
     }
 
     /**

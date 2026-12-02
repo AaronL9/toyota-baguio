@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@alpinejs/collapse": "^3.17.5",
-    "@floating-ui/dom": "^1.7.6",
+    "@floating-ui/dom": "^1.8.0",
     "@fortawesome/fontawesome-free": "^7.2.0",
     "@preline/accordion": "^4.1.2",
     "@preline/carousel": "^5.1.0",

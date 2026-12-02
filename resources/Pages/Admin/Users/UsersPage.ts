@@ -13,7 +13,8 @@ const UsersApi = z.object({
     user_fname: z.string(),
     user_lname: z.string(),
     user_uname: z.string(),
-    user_mname: z.nullable(z.string())
+    user_mname: z.nullable(z.string()),
+    user_inactive: z.string(),
   }))
 })
 
@@ -39,6 +40,7 @@ export default function UsersPage() {
       if (!result.success) {
         console.log(result.error);
       } else {
+        console.log(result.data);
         this.users = result.data.users;
         this.pagination = result.data.pagination;
         this.loading = false

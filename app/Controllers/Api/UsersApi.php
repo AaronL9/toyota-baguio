@@ -30,7 +30,7 @@ class UsersApi extends ResourceController
         $search = $this->request->getGet("search") ?? "";
 
         $data = $this->model
-            ->select()
+            ->select('*')
             ->like("user_uname", $search, "both")
             ->orLike('user_fname', $search, 'both')
             ->orLike('user_lname', $search, 'both')

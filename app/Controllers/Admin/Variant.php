@@ -43,7 +43,7 @@ class Variant extends AdminBaseController
     }
 
     /**
-     * View variant
+     * View variants
      *
      * @param string $id
      * @return void
@@ -113,15 +113,13 @@ class Variant extends AdminBaseController
             'variant_encode' => session()->get('admin')['user_no'] ?? null
         ];
 
-        if ($entry['variant_isdefault'] == 1) {
-            $variant = $this->variantModel
-                ->where('vehicle_no', $entry['vehicle_no'])
-                ->where('variant_isdefault', 1)
-                ->first();
+        $variant = $this->variantModel
+            ->where('vehicle_no', $entry['vehicle_no'])
+            ->where('variant_isdefault', 1)
+            ->first();
 
-            if ($variant) {
-                $this->variantModel->update($variant->variant_no, ['variant_isdefault' => 0]);
-            }
+        if ($variant === null) {
+            $entry['variant_isdefault'] = 1;
         }
 
         $isInserted = $this->variantModel->insert($entry, false);
@@ -216,15 +214,13 @@ class Variant extends AdminBaseController
         $data['variant_isshowprice'] = $json['isshowprice'] ?? 0;
         $data['variant_encode'] = session()->get('admin')['user_no'] ?? null;
 
-        if ($data['variant_isdefault'] == 1) {
-            $variant = $this->variantModel
-                ->where('vehicle_no', $data['vehicle_no'])
-                ->where('variant_isdefault', 1)
-                ->first();
+        $variant = $this->variantModel
+            ->where('vehicle_no', $data['vehicle_no'])
+            ->where('variant_isdefault', 1)
+            ->first();
 
-            if ($variant) {
-                $this->variantModel->update($variant->variant_no, ['variant_isdefault' => 0]);
-            }
+        if ($variant === null) {
+            $data['variant_isdefault'] = 1;
         }
 
         $isInserted = $this->variantModel->update($id, $data);
@@ -319,6 +315,77 @@ class Variant extends AdminBaseController
         return $this->respond([
             "csrf_token" => csrf_hash(),
             "message" => "You have successfully add specification",
+            "errors" => null,
+        ]);
+    }
+
+    /**
+     * Show Default Variant Views
+     * 
+     * @param string|int|null $id
+     * @return void
+     */
+    public function defaultVariant($id = null)
+    {
+        if ($id === null) {
+            return redirect()->back()->with('error', 'Vehicle ID is required.');
+        }
+
+        $this->addJsEntries('js/admin/variants_default.js');
+        $model = model(VariantsModel::class);
+
+        $variants = $model
+            ->builder('variants')
+            ->select([
+                'variants.variant_no',
+                'variants.variant_model',
+                'variants.variant_isdefault',
+            ])
+            ->join("vehicles", "variants.vehicle_no = vehicles.vehicle_no", 'inner')
+            ->where('variant_delete', 0)
+            ->where('vehicle_delete', 0)
+            ->where('variants.vehicle_no', $id)
+            ->get();
+
+        $data['variants'] = $variants->getResultObject();
+        $data['cc'] = $this->vehicleModel->find($id);
+
+        return view('admin/variants/variants_default', $data);
+    }
+
+    /**
+     * Update default variant
+     *
+     * @return void
+     */
+    public function updateDefaultVariant()
+    {
+
+        $json = $this->request->getPost();
+
+        if (!isset($json['variant'])) {
+            return $this->respond([
+                "csrf_token" => csrf_hash(),
+                "message" => "Variant ID is required.",
+                "errors" => null,
+            ], 400);
+        }
+
+        // Reset all variants for the vehicle to not default
+        $this->variantModel
+            ->where('vehicle_no', $json['vehicle_no'])
+            ->set('variant_isdefault', 0)
+            ->update();
+
+        // Set the selected variant as default
+        $this->variantModel
+            ->where('variant_no', $json['variant'])
+            ->set('variant_isdefault', 1)
+            ->update();
+
+        return $this->respond([
+            "csrf_token" => csrf_hash(),
+            "message" => "Default variant updated successfully.",
             "errors" => null,
         ]);
     }

@@ -57,6 +57,9 @@ try {
         $routes->get("admin/vehicles/{$uri}", "Admin\Variant::index/{$row['vehicle_no']}");
         $routes->post("admin/vehicles/{$uri}", "Admin\Variant::create");
 
+        $routes->get("admin/vehicles/{$uri}/set-default", "Admin\Variant::defaultVariant/{$row['vehicle_no']}");
+        $routes->post("admin/vehicles/{$uri}/set-default", "Admin\Variant::updateDefaultVariant");
+
         $routes->get("admin/vehicles/{$uri}/(:segment)", "Admin\Variant::edit/$1/{$row['vehicle_no']}");
         $routes->put("admin/vehicles/{$uri}/(:segment)", "Admin\Variant::update/$1/{$row['vehicle_no']}");
 

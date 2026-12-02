@@ -113,7 +113,7 @@
                         <div class="w-10 h-6 bg-gray-200 rounded-full peer peer-checked:bg-primary-600 transition-colors duration-200 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-4"></div>
                     </div>
                 </label>
-                <label for="isdefault" class="flex items-center justify-between gap-4 w-full sm:flex-1 cursor-pointer rounded-lg border border-gray-200 bg-white px-4 py-3 hover:bg-gray-50 transition-colors">
+                <!-- <label for="isdefault" class="flex items-center justify-between gap-4 w-full sm:flex-1 cursor-pointer rounded-lg border border-gray-200 bg-white px-4 py-3 hover:bg-gray-50 transition-colors">
                     <div>
                         <span class="block text-sm font-medium text-gray-800">Set as Default</span>
                         <span class="block text-xs text-gray-500 mt-0.5">Use as the default variant selection</span>
@@ -122,7 +122,7 @@
                         <input @click="onDefaultToggle($event)" type="checkbox" id="isdefault" name="isdefault" value="1" class="sr-only peer">
                         <div class="w-10 h-6 bg-gray-200 rounded-full peer peer-checked:bg-primary-600 transition-colors duration-200 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-4"></div>
                     </div>
-                </label>
+                </label> -->
             </div>
 
         </fieldset>
