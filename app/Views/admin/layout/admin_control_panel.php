@@ -95,10 +95,10 @@
                             <i class="fa-solid fa-user w-4 text-gray-500"></i>
                             My Account
                         </a>
-                        <a class="flex items-center gap-x-3 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100" href="/admin/settings">
+                        <!-- <a class="flex items-center gap-x-3 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100" href="/admin/settings">
                             <i class="fa-solid fa-gear w-4 text-gray-500"></i>
                             Settings
-                        </a>
+                        </a> -->
                         <div class="border-t border-gray-200 my-1"></div>
                         <form action="/admin/logout" class="w-full" method="post">
                             <?= csrf_field() ?>
