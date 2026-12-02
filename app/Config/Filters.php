@@ -5,6 +5,7 @@ namespace Config;
 use App\Filters\AdminApiFilters;
 use App\Filters\AdminFilter;
 use App\Filters\AdminLoginFilter;
+use App\Filters\AdminPersonalFilter;
 use CodeIgniter\Config\Filters as BaseFilters;
 use CodeIgniter\Filters\Cors;
 use CodeIgniter\Filters\CSRF;
@@ -40,6 +41,7 @@ class Filters extends BaseFilters
         'adminlogin'    => AdminLoginFilter::class,
         'admin'         => AdminFilter::class,
         'adminApi'      => AdminApiFilters::class,
+        'adminPersonal' => AdminPersonalFilter::class,
     ];
 
     /**

@@ -14,7 +14,7 @@
                 <div class="flex items-center gap-4">
                     <div class="leading-tight">
                         <p class="text-sm font-semibold text-gray-800 tracking-wide">Toyota Baguio</p>
-                        <!-- <p class="text-[10px] text-gray-400 tracking-widest uppercase">Dealer Management System</p> -->
+                        <p class="text-[10px] text-gray-400 tracking-widest uppercase">Content Management System</p>
                     </div>
                 </div>
             </div>
@@ -35,7 +35,7 @@
                     <!-- Logo/Icon -->
                     <div class="flex items-center justify-center size-10 rounded-lg">
                         <div class="w-9 h-9 rounded-lg bg-[#CC0000] flex items-center justify-center flex-shrink-0">
-                            <img src="/img/toyota-logo.png" alt="Toyota" class="w-5 h-5 object-contain brightness-0 invert">
+                            <img src="/static/toyota-logo.png" alt="Toyota" class="w-5 h-5 object-contain brightness-0 invert">
                         </div>
                     </div>
                     <div>
@@ -70,18 +70,6 @@
                     <?php endif; ?>
                 <?php endforeach; ?>
             </ul>
-
-            <!-- <div class="mb-4">
-        <p class="px-3 mb-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">Vehicles</p>
-        <ul class="space-y-0.5">
-          <li>
-            <a class="flex items-center gap-x-3 py-2.5 px-3 text-sm font-medium rounded-lg transition-colors <?= preg_match('#^admin/vehicles($|/)#', uri_string()) ? "bg-accent-50 text-accent-800 hover:bg-accent-50" : "hover:bg-gray-100" ?>" href="<?= base_url("admin/vehicles") ?>">
-              <i class="fa-solid fa-car w-5 text-center <?= preg_match('#^admin/vehicles($|/)#', uri_string()) ? "text-accent-800" : "text-gray-500" ?>"></i>
-              Vehicles
-            </a>
-          </li>
-        </ul>
-      </div> -->
         </nav>
         <!-- End Navigation -->
 
@@ -89,7 +77,7 @@
         <footer class="p-3 border-t border-gray-200">
             <div class="hs-dropdown [--strategy:absolute] [--auto-close:inside] relative w-full inline-flex">
                 <button id="hs-sidebar-footer-example-with-dropdown" type="button" class="w-full inline-flex items-center gap-x-3 p-3 text-start text-sm rounded-lg hover:bg-gray-100 transition-colors" aria-haspopup="menu" aria-expanded="false" aria-label="Dropdown">
-                    <img class="shrink-0 size-9 rounded-full ring-2 ring-gray-200" src="/img/noprofile.png" alt="Avatar">
+                    <img class="shrink-0 size-9 rounded-full ring-2 ring-gray-200" src="/static/noprofile.png" alt="Avatar">
                     <div class="flex-1 text-start overflow-hidden">
                         <p class="text-sm font-medium text-gray-900 truncate capitalize"><?= $admin['name'] ?></p>
                         <p class="text-xs text-gray-500 truncate">Administrator</p>
@@ -103,11 +91,11 @@
                 <!-- Dropdown Menu -->
                 <div class="hs-dropdown-menu hs-dropdown-open:opacity-100 w-full transition-[opacity,margin] duration opacity-0 hidden z-20 mb-2 bg-white border border-gray-200 rounded-lg shadow-lg" role="menu" aria-orientation="vertical" aria-labelledby="hs-sidebar-footer-example-with-dropdown">
                     <div class="p-1">
-                        <a class="flex items-center gap-x-3 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100" href="#">
+                        <a class="flex items-center gap-x-3 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100" href="/admin/myaccount">
                             <i class="fa-solid fa-user w-4 text-gray-500"></i>
                             My Account
                         </a>
-                        <a class="flex items-center gap-x-3 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100" href="#">
+                        <a class="flex items-center gap-x-3 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100" href="/admin/settings">
                             <i class="fa-solid fa-gear w-4 text-gray-500"></i>
                             Settings
                         </a>
@@ -140,11 +128,9 @@
 
             <!-- Logo + Brand Identity -->
             <div class="flex items-center gap-4">
-                <!-- <img src="img/black-toyotailocossur-logo.png" alt="Toyota Ilocos Sur" class="h-8 w-auto object-contain"> -->
-                <!-- <span class="block w-px h-7 bg-gray-200"></span> -->
                 <div class="leading-tight">
                     <p class="text-sm font-semibold text-gray-800 tracking-wide">Toyota Baguio</p>
-                    <!-- <p class="text-[10px] text-gray-400 tracking-widest uppercase">Dealer Management System</p> -->
+                    <p class="text-[10px] text-gray-400 tracking-widest uppercase">Content Management System</p>
                 </div>
             </div>
 

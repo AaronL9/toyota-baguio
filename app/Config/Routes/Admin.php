@@ -36,8 +36,15 @@ $routes->group('admin', ['filter' => 'adminlogin'], function ($routes) {
     $routes->get('users', 'Admin\User::index');
     $routes->get('users/create', 'Admin\User::new');
     $routes->post('users', 'Admin\User::create');
-    // $routes->get('categories', 'Admin\Category::index');
-    // $routes->get('categories/new', 'Admin\Category::create');
+
+    // $routes->get('account', 'Admin\Account::index');
+});
+
+$routes->group('admin', ['filter' => 'adminPersonal'], function ($routes) {
+    $routes->get('myaccount', 'Admin\Account::index');
+    $routes->put('account/profile', 'Admin\Account::updateProfile');
+    $routes->put('account/password', 'Admin\Account::updatePassword');
+    // $routes->get('settings', 'Admin\Auth::myAccount');
 });
 
 try {

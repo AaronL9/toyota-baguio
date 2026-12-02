@@ -3,6 +3,7 @@
 <?php $admin = session()->get("admin") ?>
 
 <?= $this->section("sidebar"); ?>
+
 <!-- Navigation Toggle -->
 <div class="lg:hidden sticky top-0 z-10">
   <nav class="w-full bg-white border-b border-gray-200 px-4 py-3">
@@ -13,8 +14,8 @@
         </button>
         <div class="flex items-center gap-4">
           <div class="leading-tight">
-            <p class="text-sm font-semibold text-gray-800 tracking-wide">Toyota Baguio
-              <!-- <p class="text-[10px] text-gray-400 tracking-widest uppercase">Dealer Management System</p> -->
+            <p class="text-sm font-semibold text-gray-800 tracking-wide">Toyota Baguio</p>
+            <p class="text-[10px] text-gray-400 tracking-widest uppercase">Content Management System</p>
           </div>
         </div>
       </div>
@@ -103,11 +104,11 @@
         <!-- Dropdown Menu -->
         <div class="hs-dropdown-menu hs-dropdown-open:opacity-100 w-full transition-[opacity,margin] duration opacity-0 hidden z-20 mb-2 bg-white border border-gray-200 rounded-lg shadow-lg" role="menu" aria-orientation="vertical" aria-labelledby="hs-sidebar-footer-example-with-dropdown">
           <div class="p-1">
-            <a class="flex items-center gap-x-3 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100" href="#">
+            <a class="flex items-center gap-x-3 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100" href="/admin/myaccount">
               <i class="fa-solid fa-user w-4 text-gray-500"></i>
               My Account
             </a>
-            <a class="flex items-center gap-x-3 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100" href="#">
+            <a class="flex items-center gap-x-3 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100" href="/admin/settings">
               <i class="fa-solid fa-gear w-4 text-gray-500"></i>
               Settings
             </a>
@@ -140,11 +141,9 @@
 
       <!-- Logo + Brand Identity -->
       <div class="flex items-center gap-4">
-        <!-- <img src="img/black-toyotailocossur-logo.png" alt="Toyota Ilocos Sur" class="h-8 w-auto object-contain"> -->
-        <!-- <span class="block w-px h-7 bg-gray-200"></span> -->
         <div class="leading-tight">
           <p class="text-sm font-semibold text-gray-800 tracking-wide">Toyota Baguio</p>
-          <!-- <p class="text-[10px] text-gray-400 tracking-widest uppercase">Dealer Management System</p> -->
+          <p class="text-[10px] text-gray-400 tracking-widest uppercase">Content Management System</p>
         </div>
       </div>
 
