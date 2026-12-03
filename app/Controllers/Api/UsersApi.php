@@ -31,11 +31,14 @@ class UsersApi extends ResourceController
 
         $data = $this->model
             ->select('*')
-            ->like("user_uname", $search, "both")
+            ->where('user_delete', 0)
+            ->where('user_uname !=', 'dev') // Excludes the 'dev' user
+            ->groupStart()
+            ->like('user_uname', $search, 'both')
             ->orLike('user_fname', $search, 'both')
             ->orLike('user_lname', $search, 'both')
-            ->where('user_delete', 0)
-            ->paginate(10, "default", $page);
+            ->groupEnd()
+            ->paginate(10, 'default', $page);
 
         $pageDetails = $this->model->pager->getDetails();
 
