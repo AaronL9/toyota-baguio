@@ -19,6 +19,11 @@
 @import "../../node_modules/@preline/carousel/variants.css";
 @import "../../node_modules/@preline/carousel/theme.css";
 
+/* @preline/overlay */
+@source "../../node_modules/@preline/overlay/*.js";
+@import "../../node_modules/@preline/overlay/variants.css";
+@import "../../node_modules/@preline/overlay/theme.css";
+
 
 /* Plugins */
 @plugin "@tailwindcss/forms";
@@ -79,4 +84,4 @@
     --color-info-950: #172554;
 }
 
-@source '../../app/Views/admin/**/*.php';
+@source '../../app/Views/**/*.php';

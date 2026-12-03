@@ -9,7 +9,6 @@ use CodeIgniter\Router\RouteCollection;
 
 $routes->group('admin', ['filter' => 'admin'], function ($routes) {
     $routes->get('login', 'Admin\Auth::index');
-
     $routes->post('login', 'Admin\Auth::login');
 });
 
@@ -34,8 +33,12 @@ $routes->group('admin', ['filter' => 'adminlogin'], function ($routes) {
     $routes->get('cms/hero-section', 'Admin\ContentManagement::editHeroSection');
 
     $routes->get('users', 'Admin\User::index');
-    $routes->get('users/create', 'Admin\User::new');
     $routes->post('users', 'Admin\User::create');
+
+    $routes->get('users/create', 'Admin\User::new');
+    $routes->get('users/(:segment)/edit', 'Admin\User::edit/$1');
+    $routes->put('users/(:segment)', 'Admin\User::update/$1');
+    $routes->put('users/(:segment)/reset-password', 'Admin\User::resetPassword/$1');
 
     // $routes->get('account', 'Admin\Account::index');
 });

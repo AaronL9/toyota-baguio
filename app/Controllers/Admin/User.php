@@ -109,13 +109,13 @@ class User extends AdminBaseController
      */
     public function edit($id = null)
     {
-        $this->addJsEntries('js/admin/users_edit.js');
+        $this->addJsEntries('js/admin/user-edit.js');
 
         $model = model(UserModel::class);
 
         $data['user'] = $model->findUser($id);
 
-        return view('admin/users/user_edit', $data);
+        return view('admin/users/user-edit', $data);
     }
 
     /**
@@ -148,7 +148,7 @@ class User extends AdminBaseController
 
         $model->update($id, $data);
 
-        return redirect()->to('/admin/users')->with('success', 'User updated successfully.');
+        return $this->respond(['message' => 'User updated successfully.'], ResponseInterface::HTTP_OK);
     }
 
     /**

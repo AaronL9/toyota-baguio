@@ -200,5 +200,12 @@ class Database extends Config
         if (ENVIRONMENT === 'testing') {
             $this->defaultGroup = 'tests';
         }
+
+        if (is_cli()) {
+            $this->default['hostname'] = env(
+                'database.spark.hostname',
+                'localhost'
+            );
+        }
     }
 }
