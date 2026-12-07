@@ -243,7 +243,6 @@ class Variants extends AdminBaseController
         $color_title = $this->request->getPost('color_title');
         $color_hex_value = $this->request->getPost('color_hex_value');
 
-
         $validationRule = [
             'color_no' => [
                 'label' => 'Color',

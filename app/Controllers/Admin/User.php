@@ -126,29 +126,59 @@ class User extends AdminBaseController
      */
     public function update($id = null)
     {
-        $model = model(UserModel::class);
-
-        $data = [
-            'user_lname' => $this->request->getPost('last_name'),
-            'user_fname' => $this->request->getPost('first_name'),
-            'user_mname' => $this->request->getPost('middle_name'),
-            'user_uname' => $this->request->getPost('username'),
-            'user_inactive' => $this->request->getPost('inactive') ? 1 : 0,
-        ];
-
-        $rule = [
-            'user_lname' => 'required',
-            'user_fname' => 'required',
-            'user_uname' => 'required'
-        ];
-
-        if (!$this->validateData($data, $rule)) {
-            return redirect()->back()->with('errors', $this->validator->getErrors());
+        if ($id === null) {
+            return $this->respond([
+                'message' => 'No resources found',
+                'data' => null,
+                'error' => null
+            ], ResponseInterface::HTTP_NOT_FOUND);
         }
 
-        $model->update($id, $data);
+        /** @var Validation */
+        $validation = service('validation');
 
-        return $this->respond(['message' => 'User updated successfully.'], ResponseInterface::HTTP_OK);
+        $validation->setRules([
+            'first_name' => [
+                'label' => 'First Name',
+                'rules' => 'required',
+            ],
+            'last_name' => [
+                'label' => 'Last Name',
+                'rules' => 'required',
+            ],
+            'middle_name' => [
+                'label' => 'Middle Name',
+                'rules' => 'field_exists',
+            ],
+            'username' => [
+                'label' => 'Username',
+                'rules' => 'required',
+            ]
+        ]);
+
+        if (!$validation->run($this->request->getPost())) {
+            return $this->respond([
+                'message' => 'Validation Error',
+                'data' => null,
+                'error' => $validation->getErrors()
+            ], ResponseInterface::HTTP_UNPROCESSABLE_ENTITY);
+        }
+
+        $data = $validation->getValidated();
+
+        $model = model(UserModel::class);
+        $model->update($id, [
+            'user_fname' => $data['first_name'],
+            'user_lname' => $data['last_name'],
+            'user_uname' => $data['username'],
+            'user_mname' => $data['middle_name'],
+        ]);
+
+        return $this->respond([
+            'message' => 'success',
+            'data' => null,
+            'error' => null,
+        ], ResponseInterface::HTTP_OK);
     }
 
     /**

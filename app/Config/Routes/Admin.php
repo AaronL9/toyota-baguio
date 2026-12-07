@@ -7,6 +7,7 @@ use CodeIgniter\Router\RouteCollection;
  */
 // $routes->get('/', 'Home::index');
 
+
 $routes->group('admin', ['filter' => 'admin'], function ($routes) {
     $routes->get('login', 'Admin\Auth::index');
     $routes->post('login', 'Admin\Auth::login');
@@ -42,6 +43,7 @@ $routes->group('admin', ['filter' => 'adminlogin'], function ($routes) {
 
     // $routes->get('account', 'Admin\Account::index');
 });
+$routes->get('admin/colors', 'Admin\Color::index');
 
 $routes->group('admin', ['filter' => 'adminPersonal'], function ($routes) {
     $routes->get('myaccount', 'Admin\Account::index');

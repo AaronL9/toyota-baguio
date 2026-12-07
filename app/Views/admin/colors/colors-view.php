@@ -83,7 +83,7 @@
       <h2 class="text-xs font-semibold uppercase text-gray-400 tracking-wider mb-3">Color List</h2>
 
       <!-- List -->
-      <ul class="flex flex-col gap-y-2 max-h-72 overflow-y-auto">
+      <ul class="flex flex-col gap-y-2 max-h-72 overflow-y-auto min-h-[calc(100vh-350px)]">
         <template x-if="data.length === 0">
           <li class="text-center py-8 text-gray-400 text-sm">
             <i class="fa-regular fa-palette text-3xl mb-2 block"></i>

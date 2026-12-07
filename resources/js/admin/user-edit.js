@@ -6,8 +6,11 @@ Alpine.store('alert', {
     html: '',
 });
 
-Alpine.data('form', () => ({
+Alpine.store('error', {
+    fields: null
+});
 
+Alpine.data('form', () => ({
     /**
      * Submits the form via AJAX.
      * 
@@ -16,6 +19,8 @@ Alpine.data('form', () => ({
     async ajaxSubmit(event) {
         try {
             HSOverlay.open('#hs-scale-animation-modal');
+            Alpine.store('error').fields = null;
+            Alpine.store('alert').html = null;
 
             const form = event.currentTarget;
 
@@ -33,6 +38,12 @@ Alpine.data('form', () => ({
 
             const data = await response.json();
 
+            if (!response.ok) {
+                Alpine.store('error').fields = data.error;
+                console.log(data);
+                return;
+            }
+
             Alpine.store('alert').html = createSuccessAlert('User updated successfully.');
         } catch (error) {
             console.error('Error submitting form:', error);
@@ -40,13 +51,9 @@ Alpine.data('form', () => ({
             HSOverlay.close('#hs-scale-animation-modal');
         }
     }
-}))
+}));
 
 Alpine.data('UserEdit', () => ({
-    init() {
-        console.log('user_edit component initialized');
-    },
-
     /**
      * Resets the password for the user.
      * 
@@ -56,6 +63,7 @@ Alpine.data('UserEdit', () => ({
         try {
             HSOverlay.close('#reset-password-modal');
             HSOverlay.open('#hs-scale-animation-modal');
+            Alpine.store('alert').html = null;
 
             const form = event.currentTarget;
 

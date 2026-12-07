@@ -29,6 +29,7 @@ abstract class BaseController extends Controller
 
     // protected $session;
 
+    /** @var ConfigModel */
     protected $configs;
 
     /**
@@ -45,17 +46,18 @@ abstract class BaseController extends Controller
 
         // Preload any models, libraries, etc, here.
         // $this->session = service('session');
-        cache()->delete('modules');
 
-        $sidebar = cache()->remember('modules', 3600, function () {
-            return (new ModulesModel())->orderBy('mod_order')->findAll();
-        });
+        // cache()->delete('modules');
+
+        // $sidebar = cache()->remember('modules', 3600, function () {
+        //     return (new ModulesModel())->orderBy('mod_order')->findAll();
+        // });
 
         $config = new ConfigModel();
         $this->configs = $config->getConfigs();
 
         service('renderer')->setData([
-            'modules' => $sidebar,
+            // 'modules' => $sidebar,
             'config' => $config->getConfigs()
         ]);
     }

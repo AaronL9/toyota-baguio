@@ -22,6 +22,7 @@
     </div>
 
     <div x-data x-html="$store.alert.html"></div>
+    <?= $this->include('partials/validation-errors') ?>
 
     <form x-data="form" @submit.prevent="ajaxSubmit($event)" x-on:submit.prevent="ajaxSubmit" action="<?= site_url("admin/users/{$user->id}") ?>" method="post" class="flex flex-col gap-6">
         <input type="hidden" name="_method" value="PUT">
