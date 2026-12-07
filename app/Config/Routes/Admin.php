@@ -37,13 +37,16 @@ $routes->group('admin', ['filter' => 'adminlogin'], function ($routes) {
     $routes->post('users', 'Admin\User::create');
 
     $routes->get('users/create', 'Admin\User::new');
-    $routes->get('users/(:segment)/edit', 'Admin\User::edit/$1');
+
     $routes->put('users/(:segment)', 'Admin\User::update/$1');
+    $routes->delete('users/(:segment)', 'Admin\User::delete/$1');
+
+    $routes->get('users/(:segment)/edit', 'Admin\User::edit/$1');
     $routes->put('users/(:segment)/reset-password', 'Admin\User::resetPassword/$1');
 
     // $routes->get('account', 'Admin\Account::index');
+    $routes->get('admin/colors', 'Admin\Color::index');
 });
-$routes->get('admin/colors', 'Admin\Color::index');
 
 $routes->group('admin', ['filter' => 'adminPersonal'], function ($routes) {
     $routes->get('myaccount', 'Admin\Account::index');

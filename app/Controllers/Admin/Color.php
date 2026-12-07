@@ -9,6 +9,6 @@ class Color extends AdminBaseController
 {
     public function index()
     {
-        echo "helloworld";
+        return view('admin/colors');
     }
 }

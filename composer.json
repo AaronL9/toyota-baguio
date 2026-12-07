@@ -39,6 +39,7 @@
         "sort-packages": true
     },
     "scripts": {
-        "test": "phpunit"
+        "test": "phpunit",
+        "test:user-delete": "phpunit tests/app/Controllers/Admin/User/UserDeleteTest.php"
     }
 }

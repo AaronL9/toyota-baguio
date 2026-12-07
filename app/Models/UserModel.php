@@ -10,7 +10,6 @@ class UserModel extends Model
     protected $primaryKey       = 'user_no';
     protected $returnType       = 'object';
     protected $allowedFields    = [
-        "user_no",
         "user_lname",
         "user_fname",
         "user_mname",

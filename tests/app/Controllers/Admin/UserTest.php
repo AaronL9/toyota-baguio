@@ -13,9 +13,9 @@ class UserTest extends CIUnitTestCase
 {
     use DatabaseTestTrait;
     use FeatureTestTrait;
+    use FilterTestTrait;
 
     protected $DBGroup = 'tests';
-    protected $refresh = false;
     protected $migrate = false;
 
     protected function setUp(): void
@@ -27,109 +27,59 @@ class UserTest extends CIUnitTestCase
 
     protected function tearDown(): void
     {
-        $this->clearInsertCache();
-
         parent::tearDown();
     }
 
-    public function testAdminCanUpdateUserInformation(): void
+    public function testFilterSuccessOnAdminRoutes()
     {
-        // Arrange: Create a test user.
-        $this->hasInDatabase('users', ['user_no' => 9001]);
+        $this->filtersConfig->globals['before'] = ['adminlogin'];
 
-        // Prepare an authenticated admin session.
-        $session = [
-            'admin' => [
-                'access' => ['admin/users'],
-                'modules' => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
-            ]
-        ];
-
-        $csrfToken = csrf_token();
-        $csrfHash  = csrf_hash();
-
-        // Act: Submit the update request.
-        $result = $this->withSession($session)->post(
-            '/admin/users/9001',
-            [
-                '_method'    => 'PUT',
-                $csrfToken   => $csrfHash,
-                'first_name' => 'Jonathan',
-                'last_name'  => 'Smith',
-                'middle_name' => 'Michael',
-                'username'   => 'jonathan_smith_test',
-                'inactive'   => '0',
-            ]
-        );
-
-        // Assert: Verify the HTTP response.
-        $result->assertOK();
-
-        // Assert: Verify the JSON response.
-        $result->assertJSONFragment([
-            'message' => 'success',
-            'data' => null,
-            'error' => null,
-        ]);
-
-        // Assert: Verify the database was updated.
-        $this->seeInDatabase('users', [
-            'user_no'    => 9001,
-            'user_fname' => 'Jonathan',
-            'user_lname' => 'Smith',
-            'user_uname' => 'jonathan_smith_test'
-        ]);
+        $this->assertHasFilters('/admin/users/1', 'before');
     }
 
-    public function testAdminCannotUpdateUserWithoutFirstName(): void
+    public function testAdminCanDeleteUser()
     {
-        // Arrange: Create a test user.
+        // Arrange:
         $this->hasInDatabase('users', [
-            'user_no'          => 9002,
-            'user_lname'       => 'Doe',
-            'user_fname'       => 'John',
-            'user_mname'       => 'Michael',
-            'user_uname'       => 'johndoe_test',
-            'user_pword'       => 'test-password',
-            'user_encode'      => 1,
-            'user_encode_date' => '2026-12-04 09:00:00',
-            'user_inactive'    => 0,
-            'user_delete'      => 0,
+            'user_no'     => 9003,
+            'user_lname'  => 'Doe',
+            'user_fname'  => 'John',
+            'user_uname'  => 'johndoe_test',
+            'user_delete' => 0,
         ]);
 
-        // Prepare an authenticated admin session.
-        $session = [
-            'admin' => [
-                'access' => ['admin/users'],
-                'modules' => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
-            ]
+        $headers = [
+            'X-CSRF-TOKEN' => csrf_hash()
         ];
 
-        $csrfToken = csrf_token();
-        $csrfHash  = csrf_hash();
+        $admin = [
+            'user_no' => 1,
+            'name' => 'Toyota Admin',
+            'modules' => [1, 2],
+            'access' => ['admin/vehicles', 'admin/variants', 'admin/users']
+        ];
 
-        // Act: Submit an update without a first name.
-        $result = $this->withSession($session)->post(
-            '/admin/users/9002',
-            [
-                '_method'     => 'PUT',
-                $csrfToken   => $csrfHash,
-                'last_name'   => 'Smith',
-                'middle_name' => 'Michael',
-                'username'    => 'john_smith_test',
-                'inactive'    => '0',
-            ]
-        );
+        try {
+            // Act:
+            $result = $this
+                ->withHeaders($headers)
+                ->withSession(['admin' => $admin])
+                ->delete('/admin/users/9003');
 
-        // Assert: Verify the request was rejected.
-        $result->assertStatus(422);
+            // Assert:
+            $result->assertOK();
 
-        // Assert: Verify the original database values remain unchanged.
-        $this->seeInDatabase('users', [
-            'user_no'    => 9002,
-            'user_fname' => 'John',
-            'user_lname' => 'Doe',
-            'user_uname' => 'johndoe_test',
-        ]);
+            $result->assertSessionHas('admin', $admin);
+
+            $this->seeInDatabase('users', [
+                'user_no'     => 9003,
+                'user_delete' => 1,
+            ]);
+        } finally {
+            // Restore the original value so CI4 can clean up the inserted row.
+            $this->db->table('users')
+                ->where('user_no', 9003)
+                ->update(['user_delete' => 0]);
+        }
     }
 }

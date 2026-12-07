@@ -91,7 +91,7 @@ class User extends AdminBaseController
         $validatedData = $validation->getValidated();
 
         $validatedData['user_pword'] = password_hash($validatedData['user_pword'], PASSWORD_DEFAULT);
-        $validatedData['user_encode_date'] = session()->get('user_no');
+        $validatedData['user_encode'] = session()->get('user_no');
         $validatedData['user_encode_date'] = date('Y-m-d H:i:s');
 
         $model = model(UserModel::class);
@@ -204,5 +204,28 @@ class User extends AdminBaseController
         return $this->respond(['message' => 'Password reset successfully.'], ResponseInterface::HTTP_OK);
     }
 
-    public function delete() {}
+    /**
+     * Delete User
+     *
+     * @param string|int $id
+     * @return void
+     */
+    public function delete($id)
+    {
+        $model = model(UserModel::class);
+
+        if (!$model->find($id)) {
+            return $this->failNotFound();
+        }
+
+        $model->update($id, [
+            'user_delete' => 1,
+        ]);
+
+        return $this->respond([
+            'message' => 'Succesfully delete user',
+            'data' => null,
+            'error' => null
+        ], ResponseInterface::HTTP_OK);
+    }
 }
