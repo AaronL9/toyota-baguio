@@ -96,7 +96,7 @@
 
       <h2 class="text-xs font-semibold uppercase text-gray-400 tracking-wider mb-5">Account Credentials</h2>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-1 gap-4">
 
         <!-- Username -->
         <div class="flex flex-col gap-1.5">
@@ -160,7 +160,7 @@
         </div>
 
         <!-- Confirm Password -->
-        <div class="flex flex-col gap-1.5 sm:col-span-2">
+        <div class="flex flex-col gap-1.5">
           <label for="user_pword_confirm" class="text-xs font-medium text-gray-600">
             Confirm Password <span class="text-red-500">*</span>
           </label>
@@ -238,7 +238,6 @@
     </div>
 
   </form>
-
 </div>
 
 <?= $this->endSection() ?>

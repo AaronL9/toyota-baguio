@@ -1,8 +1,8 @@
-<?= $this->extend("admin/layout/control-panel"); ?>
+<?= $this->extend("admin/layout/admin-control-panel"); ?>
 
 <?= $this->section("page") ?>
 
-<div x-data="users_create()" class="w-full max-w-3xl px-2 flex flex-col gap-6">
+<div x-data="users_create" class="w-full max-w-3xl px-2 flex flex-col gap-6">
 
     <!-- Page Header -->
     <div>
@@ -95,7 +95,7 @@
 
             <h2 class="text-xs font-semibold uppercase text-gray-400 tracking-wider mb-5">Account Credentials</h2>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 gap-4">
 
                 <!-- Username -->
                 <div class="flex flex-col gap-1.5">
@@ -144,6 +144,7 @@
                         <button
                             type="button"
                             @click="showPassword = !showPassword"
+                            tabindex="-1"
                             class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 transition-colors">
                             <i :class="showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'" class="text-xs"></i>
                         </button>
@@ -159,11 +160,11 @@
                 </div>
 
                 <!-- Confirm Password -->
-                <div class="flex flex-col gap-1.5 sm:col-span-2">
+                <div class="flex flex-col gap-1.5">
                     <label for="user_pword_confirm" class="text-xs font-medium text-gray-600">
                         Confirm Password <span class="text-red-500">*</span>
                     </label>
-                    <div class="relative sm:max-w-sm">
+                    <div class="relative">
                         <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                             <i class="fa-solid fa-lock-open text-gray-400 text-xs"></i>
                         </div>
@@ -177,6 +178,7 @@
                         <button
                             type="button"
                             @click="showConfirm = !showConfirm"
+                            tabindex="-1"
                             class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 transition-colors">
                             <i :class="showConfirm ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'" class="text-xs"></i>
                         </button>
@@ -188,7 +190,6 @@
                         </p>
                     <?php endif; ?>
                 </div>
-
             </div>
         </div>
 

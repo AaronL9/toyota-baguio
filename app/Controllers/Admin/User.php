@@ -13,7 +13,7 @@ class User extends AdminBaseController
     use ResponseTrait;
 
     /**
-     * View user view
+     * View user list
      *
      * @return void
      */
@@ -21,9 +21,44 @@ class User extends AdminBaseController
     {
         $this->addJsEntries('js/admin/users.js');
 
-        $data["page"] = "users";
+        $page = $this->request->getGet("page") ?? 1;
+        $search = $this->request->getGet("search") ?? "";
 
-        return view("admin/users/user-view", $data);
+        $model = model(UserModel::class);
+
+        $users = $model
+            ->select('*')
+            ->where('user_delete', 0)
+            ->where('user_uname !=', 'dev') // Excludes the 'dev' user
+            ->groupStart()
+            ->like('user_uname', $search, 'both')
+            ->orLike('user_fname', $search, 'both')
+            ->orLike('user_lname', $search, 'both')
+            ->groupEnd()
+            ->paginate(10, 'default', $page);
+
+        $data['users'] = $users;
+        $data['pagination'] = $model->pager->getDetails();
+
+        return view("admin/users", $data);
+    }
+
+    /**
+     * Return the properties of a resource object.
+     *
+     * @param int|string|null $id
+     *
+     * @return string
+     */
+    public function show($id = null)
+    {
+        $model = model(UserModel::class);
+
+        $user = $model->find($id);
+
+        $data['user'] = $user;
+
+        return view('admin/users-show', $data);
     }
 
     /**
@@ -33,9 +68,9 @@ class User extends AdminBaseController
      */
     public function new()
     {
-        $this->addJsEntries('js/admin/users_create.js');
+        $this->addJsEntries('js/admin/users-create.js');
 
-        return view('admin/users/users_create');
+        return view('admin/users/users-create');
     }
 
     /**
@@ -152,7 +187,10 @@ class User extends AdminBaseController
             ],
             'username' => [
                 'label' => 'Username',
-                'rules' => 'required',
+                'rules' => "required|min_length[3]|max_length[32]|alpha_numeric|is_unique[users.user_uname,user_no,{$id}]",
+                'errors' => [
+                    'is_unique' => 'The username is already taken. Please choose a different one.',
+                ],
             ]
         ]);
 
@@ -227,5 +265,47 @@ class User extends AdminBaseController
             'data' => null,
             'error' => null
         ], ResponseInterface::HTTP_OK);
+    }
+
+    /**
+     * Disabled User
+     *
+     * @param string|int $id
+     * @return void
+     */
+    public function disable($id)
+    {
+        $model = model(UserModel::class);
+
+        if (!$model->find($id)) {
+            return $this->failNotFound();
+        }
+
+        $model->update($id, [
+            'user_inactive' => 1,
+        ]);
+
+        return redirect()->back()->with('success', 'Account has been disabled successfully');
+    }
+
+    /**
+     * Enable User
+     *
+     * @param string|int $id
+     * @return void
+     */
+    public function enable($id)
+    {
+        $model = model(UserModel::class);
+
+        if (!$model->find($id)) {
+            return $this->failNotFound();
+        }
+
+        $model->update($id, [
+            'user_inactive' => 0,
+        ]);
+
+        return redirect()->back()->with('success', 'Account has been enabled successfully');
     }
 }

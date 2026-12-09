@@ -34,12 +34,17 @@ $routes->group('admin', ['filter' => 'adminlogin'], function ($routes) {
     $routes->get('cms/hero-section', 'Admin\ContentManagement::editHeroSection');
 
     $routes->get('users', 'Admin\User::index');
+
     $routes->post('users', 'Admin\User::create');
 
     $routes->get('users/create', 'Admin\User::new');
 
+    $routes->get('users/(:segment)', 'Admin\User::show/$1');
     $routes->put('users/(:segment)', 'Admin\User::update/$1');
     $routes->delete('users/(:segment)', 'Admin\User::delete/$1');
+
+    $routes->put('users/(:segment)/disable', 'Admin\User::disable/$1');
+    $routes->put('users/(:segment)/enable', 'Admin\User::enable/$1');
 
     $routes->get('users/(:segment)/edit', 'Admin\User::edit/$1');
     $routes->put('users/(:segment)/reset-password', 'Admin\User::resetPassword/$1');

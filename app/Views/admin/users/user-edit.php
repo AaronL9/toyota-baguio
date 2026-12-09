@@ -63,8 +63,6 @@
 
         <!-- Actions -->
         <div class="flex items-center justify-between pb-4">
-            <a href="<?= site_url('admin/users') ?>"
-                class="py-2.5 px-4 text-sm font-medium rounded-lg border border-gray-200 bg-white text-gray-600 hover:bg-gray-50">Cancel</a>
             <button type="submit" class="py-2.5 px-6 text-sm font-medium rounded-lg bg-primary-950 text-white hover:bg-primary-800">Save changes</button>
         </div>
 
