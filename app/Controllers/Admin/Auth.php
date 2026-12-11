@@ -72,7 +72,7 @@ class Auth extends AdminBaseController
 
         $session->set('admin', $newdata);
 
-        return redirect()->to("/admin/vehicles");
+        return redirect()->to("/admin/dashboard");
     }
 
     /**
