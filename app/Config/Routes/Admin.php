@@ -13,6 +13,9 @@ $routes->group('admin', ['filter' => 'admin'], function ($routes) {
 });
 
 $routes->group('admin', ['filter' => 'adminlogin'], function ($routes) {
+    $routes->get('dashboard', "Admin\Dashboard::index");
+    $routes->put('dashboard', "Admin\Dashboard::changeStatus");
+
     $routes->get('vehicles', "Admin\Vehicle::index");
     $routes->put('vehicles/(:segment)', 'Admin\Vehicle::update/$1');
 

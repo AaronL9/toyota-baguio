@@ -6,6 +6,7 @@ use App\Filters\AdminApiFilters;
 use App\Filters\AdminFilter;
 use App\Filters\AdminLoginFilter;
 use App\Filters\AdminPersonalFilter;
+use App\Filters\Maintenance;
 use CodeIgniter\Config\Filters as BaseFilters;
 use CodeIgniter\Filters\Cors;
 use CodeIgniter\Filters\CSRF;
@@ -42,6 +43,7 @@ class Filters extends BaseFilters
         'admin'         => AdminFilter::class,
         'adminApi'      => AdminApiFilters::class,
         'adminPersonal' => AdminPersonalFilter::class,
+        'maintenance'   => Maintenance::class
     ];
 
     /**
@@ -82,6 +84,7 @@ class Filters extends BaseFilters
         'before' => [
             // 'honeypot',
             'csrf',
+            'maintenance',
             // 'invalidchars',
         ],
         'after' => [
