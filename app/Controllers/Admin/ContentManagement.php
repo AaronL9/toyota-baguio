@@ -25,9 +25,9 @@ class ContentManagement extends AdminBaseController
      */
     public function editHeroSection()
     {
-        $this->addJsEntries('js /admin/cms_edit.js');
-        $model = new ContentManagementModel();
+        $this->addJsEntries('js/admin/cms_edit.js');
 
+        $model = new ContentManagementModel();
         $data['cms'] = $model->getHeroSectionContent();
 
         // if (!$data['cms']) {

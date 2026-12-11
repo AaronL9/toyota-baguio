@@ -26,10 +26,6 @@
         </div>
     </div>
 
-    <pre>
-        <?php print_r($cms) ?>
-    </pre>
-
     <form @submit.prevent="submit" enctype="multipart/form-data" novalidate>
         <div class="flex flex-col gap-5">
 
@@ -117,53 +113,6 @@
                 <p x-show="errors.background_image" x-text="errors.background_image" class="text-xs text-red-500 mt-0.5"></p>
             </div>
 
-            <!-- Button text + link: two columns -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-
-                <div class="flex flex-col gap-1.5">
-                    <label for="hero_button_text" class="text-sm font-medium text-gray-700">Button text</label>
-                    <input
-                        type="text"
-                        id="hero_button_text"
-                        name="button_text"
-                        x-model="form.button_text"
-                        maxlength="40"
-                        placeholder="e.g. Learn More"
-                        class="py-2 px-3 block w-full bg-layer border border-layer-line rounded-lg sm:text-sm text-foreground placeholder:text-muted-foreground-1 focus:border-primary-focus focus:ring-primary-focus"
-                        :class="errors.button_text ? 'border-red-400 focus:border-red-400 focus:ring-red-400' : ''">
-                    <p x-show="errors.button_text" x-text="errors.button_text" class="text-xs text-red-500 mt-0.5"></p>
-                </div>
-
-                <div class="flex flex-col gap-1.5">
-                    <label for="hero_button_link" class="text-sm font-medium text-gray-700">Button link</label>
-                    <input
-                        type="text"
-                        id="hero_button_link"
-                        name="button_link"
-                        x-model="form.button_link"
-                        maxlength="255"
-                        placeholder="e.g. /about"
-                        class="py-2 px-3 block w-full bg-layer border border-layer-line rounded-lg sm:text-sm text-foreground placeholder:text-muted-foreground-1 focus:border-primary-focus focus:ring-primary-focus"
-                        :class="errors.button_link ? 'border-red-400 focus:border-red-400 focus:ring-red-400' : ''">
-                    <p x-show="errors.button_link" x-text="errors.button_link" class="text-xs text-red-500 mt-0.5"></p>
-                </div>
-            </div>
-
-            <!-- Visibility -->
-            <div class="flex items-center justify-between gap-4 p-4 bg-layer border border-layer-line rounded-xl">
-                <div>
-                    <p class="text-sm font-medium text-gray-700">Visible on website</p>
-                    <p class="text-xs text-gray-400 mt-0.5">Turn off to hide this section without deleting it.</p>
-                </div>
-                <button type="button" role="switch" :aria-checked="form.is_visible"
-                    @click="form.is_visible = !form.is_visible"
-                    class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:outline-hidden"
-                    :class="form.is_visible ? 'bg-emerald-500' : 'bg-gray-300'">
-                    <span class="pointer-events-none inline-block size-5 rounded-full bg-white shadow transform transition-transform"
-                        :class="form.is_visible ? 'translate-x-5' : 'translate-x-0'"></span>
-                </button>
-            </div>
-
             <!-- Form actions -->
             <div class="flex items-center justify-end gap-3 pt-2 border-t border-gray-100">
                 <a href="/admin/cms"
@@ -184,7 +133,7 @@
                             <polyline points="7 3 7 8 15 8" />
                         </svg>
                     </template>
-                    <span x-text="submitting ? 'Saving…' : 'Save changes'"></span>
+                    <span>Save</span>
                 </button>
             </div>
         </div>

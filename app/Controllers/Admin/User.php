@@ -39,6 +39,7 @@ class User extends AdminBaseController
 
         $data['users'] = $users;
         $data['pagination'] = $model->pager->getDetails();
+        $data['search'] = $search;
 
         return view("admin/users", $data);
     }

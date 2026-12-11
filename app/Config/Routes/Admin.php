@@ -7,7 +7,6 @@ use CodeIgniter\Router\RouteCollection;
  */
 // $routes->get('/', 'Home::index');
 
-
 $routes->group('admin', ['filter' => 'admin'], function ($routes) {
     $routes->get('login', 'Admin\Auth::index');
     $routes->post('login', 'Admin\Auth::login');
@@ -30,8 +29,8 @@ $routes->group('admin', ['filter' => 'adminlogin'], function ($routes) {
     $routes->get('employees/(:segment)/edit', "Admin\Employee::edit/$1");
     $routes->get('employees/(:segment)/profile-picture', "Admin\Employee::profilePicture/$1");
 
-    $routes->get('cms', 'Admin\ContentManagement::index');
-    $routes->get('cms/hero-section', 'Admin\ContentManagement::editHeroSection');
+    $routes->get('configs', 'Admin\Config::index');
+    $routes->get('configs/hero-section', 'Admin\Config::heroSection');
 
     $routes->get('users', 'Admin\User::index');
 
@@ -49,7 +48,26 @@ $routes->group('admin', ['filter' => 'adminlogin'], function ($routes) {
     $routes->get('users/(:segment)/edit', 'Admin\User::edit/$1');
     $routes->put('users/(:segment)/reset-password', 'Admin\User::resetPassword/$1');
 
-    // $routes->get('account', 'Admin\Account::index');
+    // Contacts
+    $routes->get('configs/contacts', 'Admin\Config::contacts');
+    $routes->post('configs/contacts', 'Admin\Config::createContacts');
+
+    $routes->get('configs/contacts/(:segment)/edit', 'Admin\Config::editContacts/$1');
+    $routes->put('configs/contacts/(:segment)', 'Admin\Config::updateContacts/$1');
+    $routes->delete('configs/contacts/(:segment)', 'Admin\Config::deleteContacts/$1');
+    $routes->get('configs/contacts/new', 'Admin\Config::newContacts');
+
+    // Emails
+    $routes->get('configs/contacts/emails', 'Admin\Config::emails');
+    $routes->post('configs/contacts/emails', 'Admin\Config::createEmails');
+
+    $routes->get('configs/contacts/emails/new', 'Admin\Config::newEmails');
+
+    $routes->get('configs/contacts/emails/(:segment)', 'Admin\Config::editEmails/$1');
+    $routes->put('configs/contacts/emails/(:segment)', 'Admin\Config::updateEmails/$1');
+    $routes->delete('configs/contacts/emails/(:segment)', 'Admin\Config::deleteEmails/$1');
+
+    // Colors
     $routes->get('admin/colors', 'Admin\Color::index');
 });
 

@@ -9,7 +9,6 @@
     </div>
 </section>
 
-
 <section class="bg-zinc-100 px-4 py-16 sm:px-6 md:py-24 lg:px-8" aria-labelledby="contact-heading">
     <div class="mx-auto max-w-6xl">
 
@@ -79,49 +78,20 @@
                                 Call our team
                             </h4>
 
-                            <div class="mt-3 flex flex-wrap gap-x-3 gap-y-2 text-sm text-zinc-300">
-                                <a href="tel:0743003273"
-                                    class="rounded-sm underline-offset-4 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-400">
-                                    (074) 300 3273
-                                </a>
-                            </div>
-
-                            <!-- <dl class="mt-5 space-y-4 border-t border-white/10 pt-5">
-                                <div>
-                                    <dt class="text-xs text-zinc-400">
-                                        Vehicle Sales Department
-                                    </dt>
-                                    <dd class="mt-1">
-                                        <a href="tel:0776440112"
-                                            class="text-sm text-zinc-200 underline-offset-4 hover:text-white hover:underline">
-                                            077-644-0112
-                                        </a>
-                                    </dd>
-                                </div>
-
-                                <div>
-                                    <dt class="text-xs text-zinc-400">
-                                        Customer Relations Department
-                                    </dt>
-                                    <dd class="mt-1">
-                                        <a href="tel:0776440154"
-                                            class="text-sm text-zinc-200 underline-offset-4 hover:text-white hover:underline">
-                                            077-644-0154
-                                        </a>
-                                    </dd>
-                                </div>
-
-                                <div>
-                                    <dt class="text-xs text-zinc-400">
-                                        Service Department
-                                    </dt>
-                                    <dd class="mt-1">
-                                        <a href="tel:0776440251"
-                                            class="text-sm text-zinc-200 underline-offset-4 hover:text-white hover:underline">
-                                            077-644-0251
-                                        </a>
-                                    </dd>
-                                </div> -->
+                            <dl class="mt-5 space-y-4 border-t border-white/10 pt-5">
+                                <?php foreach ($contacts as $contact): ?>
+                                    <div>
+                                        <dt class="text-xs text-zinc-400">
+                                            <?= $contact->title ?>
+                                        </dt>
+                                        <dd class="mt-1">
+                                            <a
+                                                class="text-sm text-zinc-200 underline-offset-4 hover:text-white hover:underline">
+                                                <?= $contact->value ?>
+                                            </a>
+                                        </dd>
+                                    </div>
+                                <?php endforeach; ?>
                             </dl>
                         </div>
                     </div>
@@ -143,10 +113,21 @@
                                 Email us
                             </h4>
 
-                            <a href="mailto:customercare@toyotailocossur.com"
-                                class="mt-2 block break-words text-sm leading-6 text-zinc-300 underline-offset-4 hover:text-white hover:underline">
-                                customer.relations@toyota-baguio.com
-                            </a>
+                            <dl class="mt-5 space-y-4 border-t border-white/10 pt-5">
+                                <?php foreach ($emails as $email): ?>
+                                    <div>
+                                        <dt class="text-xs text-zinc-400">
+                                            <?= $email->title ?>
+                                        </dt>
+                                        <dd class="mt-1">
+                                            <a
+                                                class="text-sm text-zinc-200 underline-offset-4 hover:text-white hover:underline">
+                                                <?= $email->value ?>
+                                            </a>
+                                        </dd>
+                                    </div>
+                                <?php endforeach; ?>
+                            </dl>
                         </div>
                     </div>
                 </address>
@@ -164,6 +145,10 @@
                         <p class="mt-2 text-sm leading-6 text-zinc-300">
                             Monday – Saturday<br />
                             8:00 AM – 5:00 PM
+                        </p>
+                        <p class="mt-2 text-sm leading-6 text-zinc-300">
+                            Sunday<br />
+                            Closed
                         </p>
                     </div>
                 </div>
