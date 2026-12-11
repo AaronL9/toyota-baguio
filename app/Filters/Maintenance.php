@@ -29,7 +29,7 @@ class Maintenance implements FilterInterface
         $uri = $request->getUri()->getPath();
 
         // Allow admin pages.
-        if (str_starts_with($uri, '/admin')) {
+        if (str_starts_with($uri, '/admin') || str_starts_with($uri, '/api')) {
             return null;
         }
 

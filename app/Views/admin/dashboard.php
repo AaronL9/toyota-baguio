@@ -1,4 +1,4 @@
-<?= $this->extend("admin/layout/admin_control_panel"); ?>
+<?= $this->extend("admin/layout/admin-control-panel"); ?>
 
 <?= $this->section("page") ?>
 
@@ -75,7 +75,7 @@
     </div>
 
     <!-- ── Stats ─────────────────────────────────────────────────────── -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 gap-4">
 
         <!-- ── Maintenance Mode ──────────────────────────────────────────── -->
         <form action="<?= site_url('admin/dashboard') ?>" method="post" class="flex flex-col gap-6">
