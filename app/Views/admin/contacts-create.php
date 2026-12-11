@@ -83,32 +83,6 @@
                         </p>
                     <?php endif; ?>
                 </div>
-
-                <!-- Email -->
-                <div class="flex flex-col gap-1.5">
-                    <label for="value" class="text-xs font-medium text-gray-600">
-                        Email <span class="text-red-500">*</span>
-                    </label>
-                    <div class="relative">
-                        <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                            <i class="fa-solid fa-phone text-gray-400 text-xs"></i>
-                        </div>
-                        <input
-                            type="tel"
-                            id="email"
-                            name="email"
-                            value="<?= esc(old('contact')) ?>"
-                            placeholder="example@email.com"
-                            autocomplete="off"
-                            class="py-2 pl-8 pr-3 block w-full border <?= session()->getFlashdata('errors.contact') ? 'border-red-400 bg-red-50 focus:border-red-500 focus:ring-red-200' : 'border-gray-200 bg-gray-50 focus:border-primary-500 focus:ring-primary-100' ?> rounded-lg text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 transition-colors duration-150" />
-                    </div>
-                    <?php if (session()->getFlashdata('errors.contact')): ?>
-                        <p class="text-xs text-red-500 flex items-center gap-1">
-                            <i class="fa-solid fa-circle-exclamation text-[10px]"></i>
-                            <?= esc(session()->getFlashdata('errors.contact')) ?>
-                        </p>
-                    <?php endif; ?>
-                </div>
             </div>
         </div>
 

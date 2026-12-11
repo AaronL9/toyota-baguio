@@ -243,13 +243,6 @@ class Config extends AdminBaseController
                     'required' => 'Please add contact'
                 ]
             ],
-            'email' => [
-                'label' => 'Email',
-                'rules' => 'required',
-                'errors' => [
-                    'if_exist'
-                ]
-            ]
         ]);
 
         if (!$validation->run($requestData)) {
@@ -273,14 +266,6 @@ class Config extends AdminBaseController
 
         // Insert Contacts
         $model->insert($entry);
-
-        // Insertr Email
-        $model->insert([
-            'config_code' => url_title($validatedData['department'] . ' email', '-', true),
-            'config_label' => 'Department Emails',
-            'config_title' => $validatedData['department'],
-            'config_value' => $validatedData['email']
-        ]);
 
         return redirect()->to('/admin/configs/contacts')->with('success', 'Successfully Added');
     }
