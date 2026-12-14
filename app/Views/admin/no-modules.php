@@ -42,7 +42,7 @@
     <div class="flex items-center gap-3 px-4 py-3 bg-gray-50 rounded-lg border border-gray-100 mb-4">
         <i class="fa-solid fa-circle-info text-gray-400 text-sm"></i>
         <p class="text-xs text-gray-500">
-            Once the administrator grants you access, refresh this page or sign in again to see your modules.
+            Once the administrator grants you access, sign in again to see your modules.
         </p>
     </div>
 
