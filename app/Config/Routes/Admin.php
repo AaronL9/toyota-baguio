@@ -13,6 +13,7 @@ $routes->group('admin', ['filter' => 'admin'], function ($routes) {
 });
 
 $routes->group('admin', ['filter' => 'adminlogin'], function ($routes) {
+    $routes->get('default', "Admin\Home::noModules");
     $routes->get('dashboard', "Admin\Dashboard::index");
     $routes->put('dashboard', "Admin\Dashboard::changeStatus");
 

@@ -10,6 +10,15 @@ class Home extends AdminBaseController
     {
         $admin = $this->session->get('admin');
 
+        if (empty($admin['access'])) {
+            return redirect()->to('/admin/default');
+        }
+
         return redirect()->to($admin['access'][0] ?? '/admin/login');
+    }
+
+    public function noModules()
+    {
+        return view('admin/no-modules');
     }
 }

@@ -46,7 +46,7 @@ class Auth extends AdminBaseController
             ->where("user_inactive", 0)
             ->first();
 
-        if (!$user) {
+        if (empty($user)) {
             return redirect()->back()->with("login_error", "Invalid Credentials");
         }
 
@@ -70,9 +70,15 @@ class Auth extends AdminBaseController
             'access' => array_map(fn($item) => $item->mod_link, $modules)
         ];
 
+        array_push($newdata['access'], 'admin/default');
+
         $session->set('admin', $newdata);
 
-        return redirect()->to("/admin/dashboard");
+        if (empty($admin['access'])) {
+            return redirect()->to('/admin/default');
+        }
+
+        return redirect()->to('/admin/dashboard');
     }
 
     /**
