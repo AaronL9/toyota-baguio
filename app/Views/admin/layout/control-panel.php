@@ -90,7 +90,9 @@
     <footer class="p-3 border-t border-gray-200">
       <div class="hs-dropdown [--strategy:absolute] [--auto-close:inside] relative w-full inline-flex">
         <button id="hs-sidebar-footer-example-with-dropdown" type="button" class="w-full inline-flex items-center gap-x-3 p-3 text-start text-sm rounded-lg hover:bg-gray-100 transition-colors" aria-haspopup="menu" aria-expanded="false" aria-label="Dropdown">
-          <img class="shrink-0 size-9 rounded-full ring-2 ring-gray-200" src="/img/noprofile.png" alt="Avatar">
+          <div class="size-10 rounded-full bg-primary-950 text-white flex items-center justify-center text-md font-semibold">
+            <?= esc(strtoupper(mb_substr($admin['user_fname'], 0, 1) . mb_substr($admin['user_lname'], 0, 1))) ?>
+          </div>
           <div class="flex-1 text-start overflow-hidden">
             <p class="text-sm font-medium text-gray-900 truncate capitalize"><?= $admin['name'] ?></p>
             <p class="text-xs text-gray-500 truncate">Administrator</p>
@@ -108,10 +110,6 @@
               <i class="fa-solid fa-user w-4 text-gray-500"></i>
               My Account
             </a>
-            <!-- <a class="flex items-center gap-x-3 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100" href="/admin/settings">
-              <i class="fa-solid fa-gear w-4 text-gray-500"></i>
-              Settings
-            </a> -->
             <div class="border-t border-gray-200 my-1"></div>
             <form action="/admin/logout" class="w-full" method="post">
               <?= csrf_field() ?>

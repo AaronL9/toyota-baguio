@@ -105,6 +105,13 @@ class User extends AdminBaseController
                         'is_unique' => 'The username is already taken. Please choose a different one.',
                     ],
                 ],
+                'user_position' => [
+                    'label' => 'Username',
+                    'rules' => 'if_exist',
+                    'errors' => [
+                        'if_exist' => 'Field must exist',
+                    ],
+                ],
                 'user_pword' => [
                     'label' => 'Password',
                     'rules' => 'required|min_length[8]|max_length[255]',

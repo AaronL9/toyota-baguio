@@ -88,6 +88,21 @@
             class="py-2 px-3 block w-full border border-gray-200 bg-gray-50 rounded-lg text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:border-primary-500 focus:ring-primary-100 transition-colors duration-150" />
         </div>
 
+        <!-- Position -->
+        <div class="flex flex-col gap-1.5">
+          <label for="user_position" class="text-xs font-medium text-gray-600">
+            Position
+            <span class="text-gray-400 font-normal">(optional)</span>
+          </label>
+          <input
+            type="text"
+            id="user_position"
+            name="user_position"
+            value="<?= old('user_position') ?>"
+            placeholder="e.g. Santos"
+            class="py-2 px-3 block w-full border border-gray-200 bg-gray-50 rounded-lg text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:border-primary-500 focus:ring-primary-100 transition-colors duration-150" />
+        </div>
+
       </div>
     </div>
 

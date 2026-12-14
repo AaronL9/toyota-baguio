@@ -64,6 +64,8 @@ class Auth extends AdminBaseController
 
         $newdata = [
             'name'  => "{$user->user_fname} {$user->user_lname}",
+            'user_lname' => $user->user_lname,
+            'user_fname' => $user->user_fname,
             'user_no' => $user->user_no,
             'logged_in' => true,
             'modules' => array_map(fn($item) => $item->mod_no, $modules),
@@ -74,7 +76,7 @@ class Auth extends AdminBaseController
 
         $session->set('admin', $newdata);
 
-        if (empty($admin['access'])) {
+        if (empty($newdata['modules'])) {
             return redirect()->to('/admin/default');
         }
 
