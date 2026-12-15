@@ -66,6 +66,7 @@ class Auth extends AdminBaseController
             'name'  => "{$user->user_fname} {$user->user_lname}",
             'user_lname' => $user->user_lname,
             'user_fname' => $user->user_fname,
+            'position' => $user->user_position,
             'user_no' => $user->user_no,
             'logged_in' => true,
             'modules' => array_map(fn($item) => $item->mod_no, $modules),

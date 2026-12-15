@@ -106,10 +106,10 @@ class User extends AdminBaseController
                     ],
                 ],
                 'user_position' => [
-                    'label' => 'Username',
-                    'rules' => 'if_exist',
+                    'label' => 'Position',
+                    'rules' => 'field_exists',
                     'errors' => [
-                        'if_exist' => 'Field must exist',
+                        'field_exists' => 'Position must exist',
                     ],
                 ],
                 'user_pword' => [

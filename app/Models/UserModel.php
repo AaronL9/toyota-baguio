@@ -15,6 +15,7 @@ class UserModel extends Model
         "user_mname",
         "user_uname",
         "user_pword",
+        "user_position",
         "user_encode",
         "user_encode_date",
         "user_inactive",

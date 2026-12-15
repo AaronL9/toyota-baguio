@@ -82,7 +82,7 @@
                     </div>
                     <div class="flex-1 text-start overflow-hidden">
                         <p class="text-sm font-medium text-gray-900 truncate capitalize"><?= $admin['name'] ?></p>
-                        <p class="text-xs text-gray-500 truncate">Administrator</p>
+                        <p class="text-xs text-gray-500 truncate"><?= $admin['position'] ?: 'User' ?></p>
                     </div>
                     <svg class="shrink-0 size-4 text-gray-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="m7 15 5 5 5-5" />
