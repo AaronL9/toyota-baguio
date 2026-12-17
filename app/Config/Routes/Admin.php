@@ -101,6 +101,9 @@ try {
         $routes->get("admin/vehicles/{$uri}", "Admin\Variant::index/{$row['vehicle_no']}");
         $routes->post("admin/vehicles/{$uri}", "Admin\Variant::create");
 
+        $routes->get("admin/vehicles/{$uri}/sorting", "Admin\Variant::sorting/{$row['vehicle_no']}");
+        $routes->put("admin/vehicles/{$uri}/sorting", "Admin\Variant::updateSorting/{$row['vehicle_no']}");
+
         $routes->get("admin/vehicles/{$uri}/set-default", "Admin\Variant::defaultVariant/{$row['vehicle_no']}");
         $routes->post("admin/vehicles/{$uri}/set-default", "Admin\Variant::updateDefaultVariant");
 

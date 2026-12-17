@@ -17,6 +17,7 @@ class VariantsModel extends Model
         'variant_price_month',
         'variant_isshowprice',
         'variant_isdefault',
+        'variant_order',
         'variant_encode',
         'variant_encode_date',
         'variant_inactive',
@@ -51,6 +52,7 @@ class VariantsModel extends Model
             ->where('variants.variant_delete', 0)
             ->where('variants.variant_inactive', 0)
             ->groupBy('variants.variant_no')
+            ->orderBy('variants.variant_order', 'ASC')
             ->get()
             ->getResultArray();
     }
@@ -100,5 +102,28 @@ class VariantsModel extends Model
             // ->where('photos.variant_isprimary', 1)
             ->get()
             ->getResultArray();
+    }
+
+    public function getVariants(string $id)
+    {
+        $sql = <<<SQL
+        SELECT 
+            a.variant_no,
+            a.variant_model,
+            a.variant_isdefault
+        FROM variants a
+        -- LEFT JOIN photos b ON a.variant_no = b.variant_no
+        WHERE a.vehicle_no = :vehicle_no:
+            AND a.variant_delete = 0
+        ORDER BY variant_order ASC;
+        SQL;
+
+        $query = $this->db->query($sql, [
+            'vehicle_no' => $id
+        ]);
+
+        $result = $query->getResultObject();
+
+        return $result;
     }
 }

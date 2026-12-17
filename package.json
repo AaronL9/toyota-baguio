@@ -38,6 +38,7 @@
     "@tiptap/starter-kit": "^3.22.0",
     "alpinejs": "^3.15.8",
     "axios": "^1.16.1",
+    "jsuites": "^6.7.0",
     "preline": "^5.1.0",
     "sweetalert2": "^11.26.20",
     "tailwindcss": "^4.1.18",

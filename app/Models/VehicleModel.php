@@ -8,10 +8,7 @@ class VehicleModel extends Model
 {
     protected $table            = 'vehicles';
     protected $primaryKey       = 'vehicle_no';
-    protected $useAutoIncrement = true;
     protected $returnType       = 'object';
-    protected $useSoftDeletes   = false;
-    protected $protectFields    = true;
     protected $allowedFields    = [
         "vcat_no",
         "vehicle_title",

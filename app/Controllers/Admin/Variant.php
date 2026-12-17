@@ -389,4 +389,47 @@ class Variant extends AdminBaseController
             "errors" => null,
         ]);
     }
+
+    /**
+     * View sorting page for variant
+     *
+     * @return void
+     */
+    public function sorting($id = null)
+    {
+        $this->addJsEntries('js/admin/variants-sort.js');
+
+        // $model = model(VariantsModel::class);
+
+
+        $data['cc'] = $this->vehicleModel->find($id);
+
+        $data['variants'] = [];
+        $data['variants'] = $this->variantModel->getVariants($id);
+
+        return view('admin/variants/variants-sort', $data);
+    }
+
+    /**
+     * Update sorting of variant
+     * 
+     * @return void
+     */
+    public function updateSorting($id = null)
+    {
+        $data = $this->request->getJSON();
+
+        $model = model(VariantsModel::class);
+
+        foreach ($data as $row) {
+            $model->update($row->id, [
+                'variant_order' => $row->order
+            ]);
+        }
+
+        // $data['vehilce_id'] = $id;
+        // array_push($data, $id);
+
+        return $this->respond($data, 200, 'Successfully updated');
+    }
 }

@@ -15,7 +15,6 @@
 
     <!-- Vehicle banner -->
     <div class="flex items-center gap-4 bg-white border border-gray-200 rounded-xl p-5 mb-6">
-
         <!-- Icon -->
         <div class="size-14 rounded-xl bg-gray-100 border border-gray-200 flex items-center justify-center flex-shrink-0">
             <svg class="size-7 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -31,11 +30,17 @@
             <p class="text-sm text-gray-500 mt-0.5"><?= esc($cc->vehicle_tagline) ?></p>
         </div>
 
+        <!-- Banner action -->
+        <a href="/admin/vehicles/<?= url_title($cc->vehicle_title, '-', true) ?>/set-default"
+            class="inline-flex items-center gap-1.5 text-sm font-medium py-1.5 px-3 rounded-lg border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 transition-colors whitespace-nowrap">
+            <i class="fa-solid fa-star text-xs text-amber-500"></i>
+            Set default variant
+        </a>
     </div>
 
     <!-- Variants section header -->
-    <div class="flex items-center justify-between gap-3 mb-4">
-        <div class="flex items-center gap-3 flex-1">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3 flex-1 min-w-[16rem]">
             <p class="text-sm font-medium text-gray-800 whitespace-nowrap">
                 Variants
                 <span x-text="'(' + pagination.total + ')'" class="font-normal text-gray-400 text-xs ml-1"></span>
@@ -56,21 +61,22 @@
             </div>
         </div>
 
-        <a href="/admin/vehicles/<?= url_title($cc->vehicle_title, '-', true) ?>/new"
-            class="inline-flex items-center gap-1.5 text-sm font-medium py-1.5 px-3 rounded-lg bg-gray-900 text-white hover:bg-gray-700 transition-colors whitespace-nowrap">
-            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M12 5v14M5 12h14" />
-            </svg>
-            add variant
-        </a>
+        <!-- Actions -->
+        <div class="flex items-center gap-2">
+            <a href="/admin/vehicles/<?= url_title($cc->vehicle_title, '-', true) ?>/sorting"
+                class="inline-flex items-center gap-1.5 text-sm font-medium py-1.5 px-3 rounded-lg border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 transition-colors whitespace-nowrap">
+                <i class="fa-solid fa-arrow-up-wide-short text-xs text-gray-500"></i>
+                Sort order
+            </a>
 
-        <a href="/admin/vehicles/<?= url_title($cc->vehicle_title, '-', true) ?>/set-default"
-            class="inline-flex items-center gap-1.5 text-sm font-medium py-1.5 px-3 rounded-lg bg-gray-900 text-white hover:bg-gray-700 transition-colors whitespace-nowrap">
-            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-            </svg>
-            set default variant
-        </a>
+            <a href="/admin/vehicles/<?= url_title($cc->vehicle_title, '-', true) ?>/new"
+                class="inline-flex items-center gap-1.5 text-sm font-medium py-1.5 px-3 rounded-lg bg-gray-900 text-white hover:bg-gray-700 transition-colors whitespace-nowrap">
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M12 5v14M5 12h14" />
+                </svg>
+                Add variant
+            </a>
+        </div>
     </div>
 
     <!-- Loading -->
