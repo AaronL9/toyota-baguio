@@ -44,11 +44,16 @@ class VariantModel extends Model
             b.variant_model,
 
             c.color_title,
-            c.color_hex_value
+            c.color_hex_value,
+
+            d.vehicle_no,
+            d.vehicle_title
         FROM photos a
         LEFT JOIN variants b ON a.variant_no = b.variant_no
         LEFT JOIN colors c ON a.color_no = c.color_no
+        LEFT JOIN vehicles d ON b.variant_no = d.vehicle_no
         WHERE b.variant_no = :variant_no:
+            AND a.variant_isprimary = 1
         SQL;
 
         $query = $this->db->query($sql, [
@@ -76,6 +81,7 @@ class VariantModel extends Model
             b.variant_no,
             b.variant_model,
 
+            c.vehicle_no,
             c.vehicle_title,
 
             d.color_title,

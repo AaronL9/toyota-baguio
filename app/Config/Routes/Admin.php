@@ -30,6 +30,8 @@ $routes->group('admin', ['filter' => 'adminlogin'], function ($routes) {
 
     // Variant Photo
     $routes->get('vehicles/(:segment)/variants/(:segment)/photos', 'Admin\VariantPhoto::index/$1/$2');
+    $routes->get('vehicles/(:segment)/variants/(:segment)/photos/(:segment)', 'Admin\VariantPhoto::edit/$1/$2/$3');
+    $routes->put('vehicles/(:segment)/variants/(:segment)/photos/(:segment)', 'Admin\VariantPhoto::update/$1/$2');
     $routes->delete('vehicles/(:segment)/variants/(:segment)/photos/(:segment)', 'Admin\VariantPhoto::delete/$1/$2/$3');
 
     $routes->get('banners', "Admin\Banner::index");

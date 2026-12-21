@@ -169,7 +169,25 @@ class VariantPhoto extends AdminBaseController
         return redirect()->back()->with("userfile_error", "The file has already been moved.");
     }
 
-    public function edit() {}
+    /**
+     * Edit photo variant
+     * 
+     * @param string|int $photo_no
+     * 
+     * @return string
+     */
+    public function edit($photo_no)
+    {
+        $this->addJsEntries('js/admin/variant-edit-photo.js');
+
+        $model = model(VariantModel::class);
+        $colorModel = model(ColorModel::class);
+
+        $data['cc'] = $model->getVariantPhotoDetails($photo_no);
+        $data['colors'] = $colorModel->getColors();
+
+        return view('admin/variants/variant-edit-photo', $data);
+    }
 
     public function show() {}
 
@@ -181,6 +199,7 @@ class VariantPhoto extends AdminBaseController
      * @param string|int $vehicle_no
      * @param string|int $variant_no
      * @param string|int $photo_no
+     * 
      * @return void
      */
     public function delete($vehicle_no, $variant_no, $photo_no)

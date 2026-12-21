@@ -53,19 +53,19 @@
     </div>
 
     <!-- ── Upload Card ─────────────────────────────────────────────── -->
-    <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden mb-6"">
+    <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden mb-6">
 
         <!-- Card header: CURRENT color -->
         <!-- PHP: current color swatch (hex), title and hex value -->
         <header class=" flex items-center justify-between gap-3 px-6 py-4 border-b border-gray-100">
-        <div class="flex items-center gap-3 min-w-0">
-            <span class="shrink-0 w-10 h-10 rounded-full border border-gray-300 shadow-inner" style="background-color:<?= $cc->color_hex_value ?>"></span>
-            <div class="min-w-0">
-                <p class="text-xs text-gray-400">Current color</p>
-                <h2 class="text-base font-semibold text-gray-800 truncate"><?= $cc->color_title ?></h2>
+            <div class="flex items-center gap-3 min-w-0">
+                <span class="shrink-0 w-10 h-10 rounded-full border border-gray-300 shadow-inner" style="background-color:<?= $cc->color_hex_value ?>"></span>
+                <div class="min-w-0">
+                    <p class="text-xs text-gray-400">Current color</p>
+                    <h2 class="text-base font-semibold text-gray-800 truncate"><?= $cc->color_title ?></h2>
+                </div>
             </div>
-        </div>
-        <span class="shrink-0 font-mono text-xs text-gray-500 py-1 px-2.5 rounded-md bg-gray-100"><?= $cc->color_hex_value ?></span>
+            <span class="shrink-0 font-mono text-xs text-gray-500 py-1 px-2.5 rounded-md bg-gray-100"><?= $cc->color_hex_value ?></span>
         </header>
 
         <div class="w-full aspect-video bg-gradient-to-br from-gray-200 to-gray-100 flex items-center justify-center text-gray-300">
@@ -78,11 +78,12 @@
         </div>
 
         <form
-            action="/admin/vehicles/<?= url_title($cc->vehicle_title, '-', true) ?>/variant/photo/<?= $cc->variant_no ?>"
+            action="/admin/vehicles/<?= $cc->vehicle_no ?>/variants/<?= $cc->variant_no ?>/photos/<?= $cc->photo_no ?>"
             method="post"
             enctype="multipart/form-data"
             class="flex flex-col gap-5 p-6 border-t border-gray-100">
 
+            <input type="hidden" name="_method" value="PUT">
             <?= csrf_field() ?>
 
             <div>
