@@ -81,7 +81,7 @@ class Auth extends AdminBaseController
             return redirect()->to('/admin/default');
         }
 
-        return redirect()->to('/admin/dashboard');
+        return redirect()->to($modules[0]->mod_link);
     }
 
     /**
