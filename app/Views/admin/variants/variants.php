@@ -160,7 +160,7 @@
                                 title="Gallery">
                                 <i class="fa-solid fa-images text-sm"></i>
                             </a>
-                            <a x-bind:href="`/admin/vehicles/<?= url_title($cc->vehicle_title, '-', true) ?>/variant/photo/${variant.id}`"
+                            <a x-bind:href="`/admin/vehicles/<?= $cc->vehicle_no ?>/variants/${variant.id}/photos`"
                                 class="size-8 inline-flex items-center justify-center rounded-lg border border-transparent text-gray-400 hover:bg-gray-100 hover:text-gray-700 focus:outline-hidden transition-colors"
                                 title="Photo">
                                 <i class="fa-solid fa-camera text-sm"></i>

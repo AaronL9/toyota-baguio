@@ -186,7 +186,7 @@ class Variants extends AdminBaseController
         // echo "</pre>";
         // exit;
 
-        return view('admin/variants/variants-upload-photo', $data);
+        return view('admin/variants/variant-upload-photo', $data);
     }
 
     public function getGallery($id = null)

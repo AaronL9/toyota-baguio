@@ -90,7 +90,7 @@
                     <!-- Actions -->
                     <div class="flex gap-2 mt-auto">
                         <!-- Variants -->
-                        <a :href="`/admin/vehicles/${vehicle.uri}`"
+                        <a :href="`/admin/vehicles/${vehicle.id}/variants`"
                             class="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-medium py-1.5 px-2.5 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
                             <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M4 6h16M4 12h16M4 18h7" />

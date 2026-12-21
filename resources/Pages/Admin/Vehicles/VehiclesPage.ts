@@ -52,7 +52,7 @@ export default function VehiclesPage() {
       } else {
         this.vehicles = result.data.vehicles;
         this.pageDetails = result.data.pageDetails;
-        this.loading = false
+        this.loading = false;
       }
     },
 

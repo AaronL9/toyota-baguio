@@ -4,8 +4,11 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\Admin\AdminBaseController;
 use App\Models\CategoryModel;
+use App\Models\ColorModel;
+use App\Models\PhotoModel;
 use App\Models\SpecificationsCategoryModel;
 use App\Models\SpecificationsTypeModel;
+use App\Models\VariantModel;
 use App\Models\VariantsModel;
 use App\Models\VariantSpecCatModel;
 use App\Models\VariantsSpecificationsModel;
@@ -431,5 +434,83 @@ class Variant extends AdminBaseController
         // array_push($data, $id);
 
         return $this->respond($data, 200, 'Successfully updated');
+    }
+
+    /**
+     * List of variant photos
+     * 
+     * @param string|int $vehicle_no
+     * @param string|int $variant_no
+     * 
+     * @return string
+     */
+    public function photos($vehicle_no, $variant_no)
+    {
+        $model = model(VariantModel::class);
+        $vehicle = model(VehicleModel::class);
+
+        $data['vehicle'] = $vehicle->find($vehicle_no);
+        $data['variant'] = $model->find($variant_no);
+        $data['photos'] = $model->getVariantPhotos($variant_no);
+
+        return view('admin/variants/variant-photos', $data);
+    }
+
+    /**
+     * Edit photo variant
+     * 
+     * @param string|int $vehicle_no
+     * @param string|int $variant_no
+     * @param string|int $photo_no
+     * 
+     * @return string
+     */
+    public function editPhoto($vehicle_no, $variant_no, $photo_no)
+    {
+        $this->addJsEntries('js/admin/variant-edit-photo.js');
+
+        $model = model(VariantModel::class);
+        $colorModel = model(ColorModel::class);
+
+        $data['cc'] = $model->getVariantPhotoDetails($photo_no);
+        $data['colors'] = $colorModel->getColors();
+
+        return view('admin/variants/variant-edit-photo', $data);
+    }
+
+    /**
+     * Delete Variant Photo
+     *
+     * @param string|int $photo_no
+     * @return void
+     */
+    public function deletePhoto($photo_no)
+    {
+        if (!$photo_no) {
+            return redirect()->back();
+        }
+
+        $photoModel = model(PhotoModel::class);
+
+        $photo = $photoModel->find($photo_no);
+        $data = $this->request->getPost();
+
+        if (empty($photo)) {
+            return redirect()->to("/admin/vehicles/{$data['vehicle']}/{$data['variant']}/photos")->with('error', 'image not found');
+        }
+
+        // 1. Delete existing files with same base name (any extension)
+        foreach (glob(FCPATH . "uploads/img/variants/{$photo->variant_filename}") as $existingFile) {
+            unlink($existingFile);
+        }
+
+        // 2. Delete existing files with same base name (any extension)
+        foreach (glob(FCPATH . "img/variants/{$photo->variant_filename}") as $existingFile) {
+            unlink($existingFile);
+        }
+
+        $photoModel->delete($photo_no);
+
+        return redirect()->to("/admin/vehicles/{$data['vehicle']}/{$data['variant']}/photos")->with('success', 'Image has been deleted successfully');
     }
 }

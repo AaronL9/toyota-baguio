@@ -25,6 +25,13 @@ $routes->group('admin', ['filter' => 'adminlogin'], function ($routes) {
     $routes->get('vehicles/new', "Admin\Vehicle::new");
     $routes->get('vehicles/edit/(:segment)', "Admin\Vehicle::edit/$1");
 
+    // Variants
+    $routes->get('vehicles/(:segment)/variants', 'Admin\Variant::index/$1');
+
+    // Variant Photo
+    $routes->get('vehicles/(:segment)/variants/(:segment)/photos', 'Admin\VariantPhoto::index/$1/$2');
+    $routes->delete('vehicles/(:segment)/variants/(:segment)/photos/(:segment)', 'Admin\VariantPhoto::delete/$1/$2/$3');
+
     $routes->get('banners', "Admin\Banner::index");
     $routes->post('banners', "Admin\Banner::create");
     $routes->delete('banners/(:segment)', "Admin\Banner::delete/$1");
@@ -75,6 +82,9 @@ $routes->group('admin', ['filter' => 'adminlogin'], function ($routes) {
 
     // Colors
     $routes->get('admin/colors', 'Admin\Color::index');
+
+    // Photo
+    $routes->delete('vehicles/photos/(:segment)', 'Admin\Photo::delete/$1');
 });
 
 $routes->group('admin', ['filter' => 'adminPersonal'], function ($routes) {
@@ -112,7 +122,10 @@ try {
 
         // $routes->get("admin/vehicles/{$uri}/variant/specifications/(:segment)", "Admin\Variant::specifications/$1");
         // $routes->post("admin/vehicles/{$uri}/variant/specifications/(:segment)", "Admin\Variant::specifications/$1");
+        $routes->get("admin/vehicles/{$uri}/(:segment)/photos", "Admin\Variant::photos/{$row['vehicle_no']}/$1");
+        $routes->get("admin/vehicles/{$uri}/(:segment)/photos/(:segment)", "Admin\Variant::editPhoto/{$row['vehicle_no']}/$1/$2");
 
+        // $routes->get("admin/vehicles/{$uri}/variant/photos", "Admin\Variants::photos");
         $routes->get("admin/vehicles/{$uri}/variant/photo/(:segment)", "Admin\Variants::getPhoto/$1");
         $routes->post("admin/vehicles/{$uri}/variant/photo/(:segment)", "Admin\Variants::postUploadPhoto/$1");
         $routes->delete("admin/vehicles/{$uri}/variant/photo/(:segment)", "Admin\Variants::deleteVariantPhoto/$1");

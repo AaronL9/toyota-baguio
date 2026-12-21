@@ -1,0 +1,214 @@
+<?php
+
+namespace App\Controllers\Admin;
+
+use App\Controllers\BaseController;
+use App\Models\ColorModel;
+use App\Models\PhotoModel;
+use App\Models\VariantModel;
+use App\Models\VehicleModel;
+use CodeIgniter\Database\Exceptions\DatabaseException;
+use CodeIgniter\HTTP\ResponseInterface;
+
+class VariantPhoto extends AdminBaseController
+{
+    /**
+     * List of variant photos
+     * 
+     * @param string|int $vehicle_no
+     * @param string|int $variant_no
+     * 
+     * @return string
+     */
+    public function index($vehicle_no, $variant_no)
+    {
+        $model = model(VariantModel::class);
+        $vehicle = model(VehicleModel::class);
+
+        $data['vehicle'] = $vehicle->find($vehicle_no);
+        $data['variant'] = $model->find($variant_no);
+        $data['photos'] = $model->getVariantPhotos($variant_no);
+
+        return view('admin/variants/variant-photos', $data);
+    }
+
+    /**
+     * View show form 
+     *
+     * 
+     * @return void
+     */
+    public function new() {}
+
+    /**
+     * Upload photo
+     *
+     * @param string|int $id
+     * @return void
+     */
+    public function create($id)
+    {
+        if (!$id) {
+            return redirect()->to("/admin/variants");
+        }
+
+        $validationRule = [
+            'userfile' => [
+                'label' => 'Image File',
+                'rules' => [
+                    'uploaded[userfile]',
+                    'is_image[userfile]',
+                    'mime_in[userfile,image/jpg,image/jpeg,image/gif,image/png,image/webp]',
+                    'max_size[userfile,5000]',
+                ],
+            ],
+        ];
+
+        if (!$this->validateData([], $validationRule)) {
+            $msg = $this->validator->getError('userfile');
+
+            if (empty($msg)) {
+                $msg = $this->validator->getError('color_no');
+            }
+
+            return redirect()->back()->with("userfile_error", $msg);
+        }
+
+        $color_no = $this->request->getPost('color_no');
+        $color_title = $this->request->getPost('color_title');
+        $color_hex_value = $this->request->getPost('color_hex_value');
+
+        $validationRule = [
+            'color_no' => [
+                'label' => 'Color',
+                'rules' => 'required',
+            ]
+        ];
+
+        if (isset($color_no)) {
+            if (!$this->validateData(['color_no' => $color_no], $validationRule)) {
+                $msg = $this->validator->getError('color_no');
+
+                return redirect()->back()->with("userfile_error", 'Please Select a color');
+            }
+        }
+
+        $validationRule = [
+            'color_title' => [
+                'label' => 'Color Title',
+                'rules' => 'required|unique'
+            ],
+            'color_hex_value' => [
+                'label' => 'Hex Color',
+                'rules' => 'required|unique'
+            ]
+        ];
+
+        if (isset($color_title) && isset($color_hex_value)) {
+            if (!$this->validateData(['color_title' => $color_title, 'color_hex_value' => $color_hex_value], $validationRule)) {
+                $msg = $this->validator->getError('color_title');
+
+                if (empty($msg)) {
+                    $msg = $this->validator->getError('color_hex_value');
+                }
+
+                return redirect()->back()->with("userfile_error", $msg);
+            }
+        }
+
+        $img = $this->request->getFile('userfile');
+
+        // 1. Delete existing files with same base name (any extension)
+        // foreach (glob(FCPATH . "img/variants/{$id}.*") as $existingFile) {
+        //     unlink($existingFile);
+        // }
+
+        $photoModel = model(PhotoModel::class);
+        $colorModel = model(ColorModel::class);
+
+        if (!$img->hasMoved()) {
+            $filetype = $img->getMimeType();
+            $filename = "{$id}-{$img->getFilename()}.{$img->getExtension()}";
+            $destDir = FCPATH . 'uploads/img/variants';
+            $img->move($destDir, $filename, true);
+
+            $fullPath = $destDir . DIRECTORY_SEPARATOR . $filename;
+
+            try {
+                db_connect()->transException(true)->transStart();
+
+                $colorNo = $this->request->getPost('color_no');
+
+                if (empty($colorNo)) {
+                    $colorNo = $colorModel->insert([
+                        'color_title' => $this->request->getPost('color_title'),
+                        'color_hex_value' => $this->request->getPost('color_hex_value'),
+                    ], true);
+                }
+
+                $photoModel->insert([
+                    'variant_no' => $id,
+                    'color_no' => $colorNo,
+                    'variant_filename' => $filename,
+                    'variant_filenameRaw' => $filename,
+                    'variant_path' => 'uploads/img/variants',
+                    'variant_fullPath' => $fullPath,
+                    'variant_size' => $img->getSize(),
+                    'variant_type' => $filetype,
+                    'variant_isprimary' => 1
+                ]);
+
+                db_connect()->transComplete();
+            } catch (DatabaseException $e) {
+                return redirect()->back()->with('error', 'Something went wrong');
+            }
+
+            return redirect()->back()->with('success', 'Image has been uploaded successfully');
+        }
+
+        return redirect()->back()->with("userfile_error", "The file has already been moved.");
+    }
+
+    public function edit() {}
+
+    public function show() {}
+
+    public function update() {}
+
+    /**
+     * Delete variant photo
+     *
+     * @param string|int $vehicle_no
+     * @param string|int $variant_no
+     * @param string|int $photo_no
+     * @return void
+     */
+    public function delete($vehicle_no, $variant_no, $photo_no)
+    {
+        if (!$photo_no) {
+            return redirect()->back();
+        }
+
+        $photoModel = model(PhotoModel::class);
+
+        $photo = $photoModel->find($photo_no);
+
+        if (empty($photo)) {
+            return redirect()->to("/admin/vehicles/{$vehicle_no}/{$variant_no}/photos")->with('error', 'image not found');
+        }
+
+        // 1. Delete existing files with same base name (any extension)
+        foreach (glob(FCPATH . "uploads/img/variants/{$photo->variant_filename}") as $existingFile) {
+            unlink($existingFile);
+        }
+
+        // 2. Delete existing files with same base name (any extension)
+        foreach (glob(FCPATH . "img/variants/{$photo->variant_filename}") as $existingFile) {
+            unlink($existingFile);
+        }
+
+        $photoModel->delete($photo_no);
+
+        return redirect()->to("/admin/vehicles/{$vehicle_no}/variants/{$variant_no}/photos")->with('success', 'Image has been deleted successfully');
+    }
+}
