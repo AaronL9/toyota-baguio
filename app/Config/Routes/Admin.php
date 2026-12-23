@@ -19,11 +19,16 @@ $routes->group('admin', ['filter' => 'adminlogin'], function ($routes) {
     $routes->get('dashboard', "Admin\Dashboard::index");
     $routes->put('dashboard', "Admin\Dashboard::changeStatus");
 
+    // Vehicles
     $routes->get('vehicles', "Admin\Vehicle::index");
     $routes->put('vehicles/(:segment)', 'Admin\Vehicle::update/$1');
 
     $routes->get('vehicles/new', "Admin\Vehicle::new");
     $routes->get('vehicles/edit/(:segment)', "Admin\Vehicle::edit/$1");
+
+    // Vehicles Gallery
+    $routes->get('vehicles/(:segment)/gallery', 'Admin\VehicleGallery::index/$1');
+    $routes->post('vehicles/(:segment)/gallery', 'Admin\VehicleGallery::create/$1');
 
     // Variants
     $routes->get('vehicles/(:segment)/variants', 'Admin\Variant::index/$1');

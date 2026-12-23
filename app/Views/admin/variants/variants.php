@@ -36,6 +36,13 @@
             <i class="fa-solid fa-star text-xs text-amber-500"></i>
             Set default variant
         </a>
+
+        <!-- Banner action -->
+        <a href="/admin/vehicles/<?= $cc->vehicle_no ?>/gallery"
+            class="inline-flex items-center gap-1.5 text-sm font-medium py-1.5 px-3 rounded-lg border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 transition-colors whitespace-nowrap">
+            <i class="fa-solid fa-images text-xs text-red-500"></i>
+            Gallery
+        </a>
     </div>
 
     <!-- Variants section header -->
