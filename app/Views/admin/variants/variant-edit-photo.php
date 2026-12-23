@@ -52,6 +52,33 @@
         </div>
     </div>
 
+    <!-- Flash: error -->
+    <?php if (session()->getFlashdata('error')): ?>
+        <div class="bg-red-50 border border-red-200 text-sm text-red-800 rounded-lg p-4 mb-2" role="alert">
+            <div class="flex gap-x-3">
+                <svg class="shrink-0 size-4 mt-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m15 9-6 6" />
+                    <path d="m9 9 6 6" />
+                </svg>
+                <p class="font-medium"><?= session()->getFlashdata('error') ?></p>
+            </div>
+        </div>
+    <?php endif; ?>
+
+    <!-- Flash: success -->
+    <?php if (session()->getFlashdata('success')): ?>
+        <div class="bg-green-50 border border-green-200 text-sm text-green-800 rounded-lg p-4 mb-2" role="alert">
+            <div class="flex gap-x-3">
+                <svg class="shrink-0 size-4 mt-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+                <p class="font-medium"><?= session()->getFlashdata('success') ?></p>
+            </div>
+        </div>
+    <?php endif; ?>
+
     <!-- ── Upload Card ─────────────────────────────────────────────── -->
     <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden mb-6">
 
@@ -120,19 +147,6 @@
                             <path d="m9 9 6 6" />
                         </svg>
                         <p class="font-medium"><?= session()->getFlashdata('userfile_error') ?></p>
-                    </div>
-                </div>
-            <?php endif; ?>
-
-            <!-- Flash: success -->
-            <?php if (session()->getFlashdata('success')): ?>
-                <div class="bg-green-50 border border-green-200 text-sm text-green-800 rounded-lg p-4" role="alert">
-                    <div class="flex gap-x-3">
-                        <svg class="shrink-0 size-4 mt-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                            <polyline points="22 4 12 14.01 9 11.01" />
-                        </svg>
-                        <p class="font-medium"><?= session()->getFlashdata('success') ?></p>
                     </div>
                 </div>
             <?php endif; ?>

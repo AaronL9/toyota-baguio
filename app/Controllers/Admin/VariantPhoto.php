@@ -9,6 +9,7 @@ use App\Models\VariantModel;
 use App\Models\VehicleModel;
 use CodeIgniter\Database\Exceptions\DatabaseException;
 use CodeIgniter\HTTP\ResponseInterface;
+use CodeIgniter\Validation\Validation;
 
 class VariantPhoto extends AdminBaseController
 {
@@ -52,6 +53,7 @@ class VariantPhoto extends AdminBaseController
             return redirect()->to("/admin/variants");
         }
 
+        // Validate Data
         $validationRule = [
             'userfile' => [
                 'label' => 'Image File',
@@ -78,14 +80,15 @@ class VariantPhoto extends AdminBaseController
         $color_title = $this->request->getPost('color_title');
         $color_hex_value = $this->request->getPost('color_hex_value');
 
-        $validationRule = [
-            'color_no' => [
-                'label' => 'Color',
-                'rules' => 'required',
-            ]
-        ];
-
+        // Check if user pick color in select and validate
         if (isset($color_no)) {
+            $validationRule = [
+                'color_no' => [
+                    'label' => 'Color',
+                    'rules' => 'required',
+                ]
+            ];
+
             if (!$this->validateData(['color_no' => $color_no], $validationRule)) {
                 $msg = $this->validator->getError('color_no');
 
@@ -93,18 +96,19 @@ class VariantPhoto extends AdminBaseController
             }
         }
 
-        $validationRule = [
-            'color_title' => [
-                'label' => 'Color Title',
-                'rules' => 'required|unique'
-            ],
-            'color_hex_value' => [
-                'label' => 'Hex Color',
-                'rules' => 'required|unique'
-            ]
-        ];
-
+        // Check if User use the color picker and validate
         if (isset($color_title) && isset($color_hex_value)) {
+            $validationRule = [
+                'color_title' => [
+                    'label' => 'Color Title',
+                    'rules' => 'required|is_unique[colors.color_title]'
+                ],
+                'color_hex_value' => [
+                    'label' => 'Hex Color',
+                    'rules' => 'required|is_unique[colors.color_hex_value]'
+                ]
+            ];
+
             if (!$this->validateData(['color_title' => $color_title, 'color_hex_value' => $color_hex_value], $validationRule)) {
                 $msg = $this->validator->getError('color_title');
 
@@ -191,7 +195,38 @@ class VariantPhoto extends AdminBaseController
 
     public function show() {}
 
-    public function update() {}
+    /**
+     * Update Photo detail of a variant
+     *
+     * @param string|int $vehicle_no
+     * @param string|int $variant_no
+     * @param string|int $photo_no
+     * 
+     * @return void
+     */
+    public function update($vehicle_no, $variant_no, $photo_no)
+    {
+        $color = $this->request->getPost('color_no');
+
+        /** @var Validation */
+        $validation = service('validation');
+
+        $validation->setRule('color', 'Color', 'required');
+
+        if (!$validation->run(['color' => $color])) {
+            return redirect()
+                ->to("/admin/vehicles/{$vehicle_no}/variants/{$variant_no}/photos/{$photo_no}")
+                ->with('error', $validation->getError('color'));
+        }
+
+        $photoModel = model(PhotoModel::class);
+
+        $photoModel->update($photo_no, [
+            'color_no' => $color,
+        ]);
+
+        return redirect()->to("/admin/vehicles/{$vehicle_no}/variants/{$variant_no}/photos/{$photo_no}")->with('success', 'Successfully updated');
+    }
 
     /**
      * Delete variant photo

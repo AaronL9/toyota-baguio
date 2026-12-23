@@ -261,7 +261,7 @@ class Variants extends AdminBaseController
         $validationRule = [
             'color_title' => [
                 'label' => 'Color Title',
-                'rules' => 'required'
+                'rules' => 'required|is_unique[colors.color_title]'
             ],
             'color_hex_value' => [
                 'label' => 'Hex Color',
