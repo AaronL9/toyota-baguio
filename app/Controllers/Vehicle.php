@@ -66,8 +66,15 @@ class Vehicle extends BaseController
             $variant_no = $variants[$i]['variant_no'];
             $variants[$i]['specifications'] = $this->variantsSpecificationsModel->getAllSpecificationsByVariant($variant_no);
             $variants[$i]['fullSpecifications'] = $this->variantsSpecificationsModel->getFullSpecificationsByVariant($variant_no);
-            $variants[$i]['fullSpecifications'] = $this->variantsSpecificationsModel->getFullSpecificationsByVariant($variant_no);
             $variants[$i]['assets'] = $this->variantsModel->getBaseVariantInfo($variant_no);
+
+            // First photo in the admin's order = default color
+            if ($first = $variants[$i]['assets'][0] ?? null) {
+                $variants[$i]['variant_filename'] = $first['variant_filename'];
+                $variants[$i]['color_title']      = $first['color_title'];
+                $variants[$i]['color_hex_value']  = $first['color_hex_value'];
+            }
+
             $variants[$i]['overall_colors'] = $this->variantsModel->getOverallColors($id);
         }
 
@@ -85,7 +92,13 @@ class Vehicle extends BaseController
             }
         }
 
-        $data['cc'] = $defaultVariant ? (object) $defaultVariant : null;
+        // $data['cc'] = $defaultVariant ? (object) $defaultVariant : null;
+
+        $fallback = $defaultVariant ?? $variants[0] ?? null;
+        if (! $fallback) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
+        $data['cc'] = (object) $fallback;
 
         $data['colors'] = $this->variantsModel->getBaseVariantInfo($id);
 

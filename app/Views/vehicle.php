@@ -80,7 +80,7 @@ $initial['colorName'] = $cc->color_title;
                 </div>
 
                 <div class="text-xs text-gray-400 leading-relaxed">
-                    <p>* Computations are estimates only. Pricing and availability may vary by variant.</p>
+                    <!-- <p>* Computations are estimates only. Pricing and availability may vary by variant.</p> -->
                     <p class="mt-2">* Vehicle image shown may not reflect actual unit.</p>
                 </div>
 

@@ -75,6 +75,8 @@ class VariantsModel extends Model
             ->join('photos', 'photos.variant_no = variants.variant_no', 'inner')
             ->join('colors', 'colors.color_no = photos.color_no', 'inner')
             ->where('variants.variant_no', $id)
+            ->orderBy('photos.variant_order', 'ASC')
+            ->orderBy('photos.photo_no', 'ASC')
             // ->where('photos.variant_isprimary', 1)
             ->get()
             ->getResultArray();
@@ -100,6 +102,7 @@ class VariantsModel extends Model
             ->where('variants.vehicle_no', $id)
             ->groupBy('color_title')
             // ->where('photos.variant_isprimary', 1)
+            // ->orderBy('photos.variant_order', 'ASC')
             ->get()
             ->getResultArray();
     }

@@ -54,6 +54,7 @@ class VariantModel extends Model
         LEFT JOIN vehicles d ON b.variant_no = d.vehicle_no
         WHERE b.variant_no = :variant_no:
             AND a.variant_isprimary = 1
+        ORDER BY a.variant_order ASC
         SQL;
 
         $query = $this->db->query($sql, [

@@ -1,120 +1,100 @@
 <?= $this->extend("admin/layout/admin-control-panel"); ?>
 <?= $this->section("page") ?>
+<?php
+$slug  = url_title($vehicle->vehicle_title, '-', true);
+$base  = "/admin/vehicles/{$vehicle->vehicle_no}/variants/{$variant->variant_no}/photos";
+?>
+<style>
+    [x-cloak] {
+        display: none !important;
+    }
 
+    /* jSuites only reacts when the pointer is on the card itself, not on its children */
+    #photo-sort-list.is-dragging>* * {
+        pointer-events: none;
+    }
+</style>
 
-<!-- ============================================================
-     PAGE WRAPPER
-     ============================================================ -->
-<div class="w-full max-w-3xl px-2">
+<div class="w-full max-w-3xl px-2" x-data="photoSort" data-url="<?= $base ?>/order">
 
-    <!-- ── Breadcrumb ──────────────────────────────────────────── -->
     <nav class="mb-5" aria-label="Breadcrumb">
         <ol class="flex items-center gap-1.5 text-sm text-gray-500">
-            <li><a href="#" class="hover:text-gray-800 transition-colors">Vehicles</a></li>
-            <li>
-                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="m9 18 6-6-6-6" />
-                </svg>
-            </li>
-            <li><a href="/admin/vehicles/<?= url_title($vehicle->vehicle_title, '-', true) ?>" class="hover:text-gray-800 transition-colors"><?= $vehicle->vehicle_title ?></a></li>
-            <li>
-                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="m9 18 6-6-6-6" />
-                </svg>
-            </li>
+            <li><a href="/admin/vehicles" class="hover:text-gray-800">Vehicles</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/admin/vehicles/<?= $slug ?>" class="hover:text-gray-800"><?= esc($vehicle->vehicle_title) ?></a></li>
+            <li aria-hidden="true">/</li>
             <li class="font-medium text-gray-800">Photos</li>
         </ol>
     </nav>
 
-    <!-- ── Page header ─────────────────────────────────────────── -->
-    <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+    <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
         <div>
-            <h1 class="text-2xl font-bold text-gray-800">Variant Photos</h1>
-            <p class="text-sm text-gray-500 mt-1">Each color has one photo.</p>
+            <h1 class="text-2xl font-bold text-gray-800">Variant photos</h1>
+            <p class="text-sm text-gray-500 mt-1"><?= esc($vehicle->vehicle_title) ?>, <?= esc($variant->variant_model) ?>. Each color has one photo.</p>
         </div>
-        <a href="/admin/vehicles/<?= url_title($vehicle->vehicle_title, '-', true) ?>/variant/photo/<?= $variant->variant_no ?>" class="py-2 px-4 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg bg-gray-900 text-white hover:bg-gray-700 transition-colors">
-            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14" />
-                <path d="M12 5v14" />
-            </svg>
-            Add photo
-        </a>
-    </div>
-
-    <!-- ── Variant info banner ─────────────────────────────────── -->
-    <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-gray-50 rounded-lg border border-gray-100 mb-6">
-        <div class="flex items-center gap-3 text-sm">
-            <i class="fa-solid fa-hexagon-nodes text-gray-400"></i>
-            <div>
-                <span class="font-medium text-gray-800"><?= $vehicle->vehicle_title ?></span>
-                <span class="text-gray-400 ml-2">&mdash; <?= $variant->variant_model ?></span>
-            </div>
+        <div class="flex gap-2">
+            <a href="/admin/vehicles/<?= $slug ?>/variant/photo/<?= $variant->variant_no ?>" class="py-2 px-4 text-sm font-medium rounded-lg border border-gray-200 bg-white text-gray-800 hover:bg-gray-50">Add photo</a>
+            <button type="button" @click="save" :disabled="!dirty || saving"
+                class="py-2 px-4 text-sm font-medium rounded-lg bg-gray-900 text-white hover:bg-gray-700 disabled:opacity-40 disabled:pointer-events-none"
+                x-text="saving ? 'Saving…' : 'Save order'">Save order</button>
         </div>
     </div>
 
-    <!-- ============================================================
-       SECTION · PHOTOS BY COLOR (one card per color)
-       ============================================================ -->
-    <section aria-labelledby="gallery-title">
+    <?php if (session()->getFlashdata('success')): ?>
+        <div class="bg-green-50 border border-green-200 text-sm font-medium text-green-800 rounded-lg p-4 mb-3" role="alert">
+            <?= esc(session()->getFlashdata('success')) ?>
+        </div>
+    <?php endif; ?>
 
-        <?php if (session()->getFlashdata('success')): ?>
-            <div class="bg-green-50 border border-green-200 text-sm text-green-800 rounded-lg p-4 mb-2" role="alert">
-                <div class="flex gap-x-3">
-                    <svg class="shrink-0 size-4 mt-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                        <polyline points="22 4 12 14.01 9 11.01" />
-                    </svg>
-                    <p class="font-medium"><?= session()->getFlashdata('success') ?></p>
-                </div>
-            </div>
-        <?php endif; ?>
+    <?php if (empty($photos)): ?>
+        <div class="text-center py-16 text-sm text-gray-500 border border-dashed border-gray-300 rounded-xl">
+            No photos yet. Select <span class="font-medium">Add photo</span> to upload the first color.
+        </div>
+    <?php else: ?>
+        <div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-4 py-3 mb-4 text-sm">
+            <p class="font-medium">The first photo is the default color of this variant.</p>
+            <p class="mt-0.5">Drag a card, or use the arrows, to change the order. Then select <span class="font-medium">Save order</span>.</p>
+        </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <p x-show="dirty" x-cloak class="text-sm text-amber-700 mb-2" role="status">You have unsaved changes.</p>
+
+        <div id="photo-sort-list" x-ref="list" class="flex flex-col gap-2">
             <?php foreach ($photos as $photo): ?>
-                <!-- ── Card: color WITH photo ─────────────────────────── -->
-                <article class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
-                    <!-- Header: color name -->
-                    <header class="flex items-center gap-3 px-4 py-3 border-b border-gray-100">
-                        <span class="shrink-0 w-7 h-7 rounded-full border border-gray-300 shadow-inner" style="background-color:<?= $photo->color_hex_value ?>"></span>
-                        <div class="min-w-0">
-                            <h3 class="text-sm font-semibold text-gray-800 truncate"><?= $photo->color_title ?></h3>
-                            <p class="text-xs text-gray-400 font-mono"><?= $photo->color_hex_value ?></p>
-                        </div>
-                    </header>
+                <?php $img = "/uploads/img/variants/{$photo->variant_filename}"; ?>
+                <article data-id="<?= $photo->photo_no ?>"
+                    class="group flex items-center gap-3 p-3 bg-white border border-gray-200 first:border-amber-400 rounded-xl cursor-grab active:cursor-grabbing">
 
-                    <!-- Photo -->
-                    <div class="w-full h-44 overflow-hidden bg-gradient-to-br from-gray-200 to-gray-100 flex items-center justify-center text-gray-300">
-                        <?php $img = "/uploads/img/variants/{$photo->variant_filename}" ?>
-                        <?php if (file_exists($_SERVER['DOCUMENT_ROOT'] . $img)): ?>
-                            <img src="<?= $img ?>" alt="<?= esc($photo->color_title) ?>" class="w-full h-full object-cover">
+                    <i class="fa-solid fa-grip-vertical text-gray-400" aria-hidden="true"></i>
+
+                    <div class="shrink-0 w-24 h-16 sm:w-32 sm:h-20 rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center text-gray-300">
+                        <?php if (is_file($_SERVER['DOCUMENT_ROOT'] . $img)): ?>
+                            <img src="<?= esc($img, 'attr') ?>" alt="<?= esc($photo->color_title, 'attr') ?>" draggable="false" class="w-full h-full object-cover">
                         <?php else: ?>
-                            <i class="fa-regular fa-image text-3xl"></i>
+                            <i class="fa-regular fa-image text-2xl"></i>
                         <?php endif; ?>
                     </div>
 
-                    <!-- Footer: file + actions -->
-                    <footer class="flex items-center justify-end gap-2 px-4 py-2.5 border-t border-gray-100">
-                        <div class="flex items-center gap-1 shrink-0">
-                            <a href="/admin/vehicles/<?= url_title($vehicle->vehicle_title, '-', true) ?>/<?= $photo->variant_no ?>/photos/<?= $photo->photo_no ?>" class="p-1.5 inline-flex items-center justify-center text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-md transition-colors" aria-label="Edit Color" title="Edit Color">
-                                <i class="fa-solid fa-pencil text-xs"></i>
-                            </a>
-                            <form
-                                action="/admin/vehicles/<?= $vehicle->vehicle_no ?>/variants/<?= $photo->variant_no ?>/photos/<?= $photo->photo_no ?>"
-                                onsubmit="return confirm('Delete this photo? This cannot be undone.')"
-                                method="post">
-                                <input type="hidden" name="_method" value="DELETE">
-                                <?= csrf_field() ?>
-
-                                <button type="submit" class="p-1.5 inline-flex items-center justify-center text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors" aria-label="Delete photo" title="Delete photo">
-                                    <i class="fa-solid fa-trash text-xs"></i>
-                                </button>
-                            </form>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="shrink-0 size-4 rounded-full border border-gray-300" style="background-color:<?= esc($photo->color_hex_value, 'attr') ?>"></span>
+                            <h3 class="text-sm font-semibold text-gray-800 truncate"><?= esc($photo->color_title) ?></h3>
                         </div>
-                    </footer>
+                        <span class="hidden group-first:inline-block mt-1 text-xs font-medium px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Default color</span>
+                    </div>
+
+                    <div class="flex items-center gap-1 shrink-0 text-gray-500">
+                        <button type="button" @click="move($el, -1)" class="size-8 rounded-md hover:bg-gray-100 group-first:opacity-30" aria-label="Move up" title="Move up"><i class="fa-solid fa-arrow-up text-xs"></i></button>
+                        <button type="button" @click="move($el, 1)" class="size-8 rounded-md hover:bg-gray-100 group-last:opacity-30" aria-label="Move down" title="Move down"><i class="fa-solid fa-arrow-down text-xs"></i></button>
+                        <a href="/admin/vehicles/<?= $slug ?>/<?= $photo->variant_no ?>/photos/<?= $photo->photo_no ?>" draggable="false" class="size-8 inline-flex items-center justify-center rounded-md hover:bg-gray-100" aria-label="Edit photo" title="Edit photo"><i class="fa-solid fa-pencil text-xs"></i></a>
+                        <form action="<?= $base ?>/<?= $photo->photo_no ?>" method="post" onsubmit="return confirm('Delete this photo? This cannot be undone.')">
+                            <input type="hidden" name="_method" value="DELETE">
+                            <?= csrf_field() ?>
+                            <button type="submit" class="size-8 rounded-md hover:text-red-600 hover:bg-red-50" aria-label="Delete photo" title="Delete photo"><i class="fa-solid fa-trash text-xs"></i></button>
+                        </form>
+                    </div>
                 </article>
             <?php endforeach; ?>
         </div>
-    </section>
+    <?php endif; ?>
 </div>
-
 <?= $this->endSection() ?>

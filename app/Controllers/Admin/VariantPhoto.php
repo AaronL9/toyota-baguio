@@ -23,6 +23,8 @@ class VariantPhoto extends AdminBaseController
      */
     public function index($vehicle_no, $variant_no)
     {
+        $this->addJsEntries('js/admin/photo-sort.js');
+
         $model = model(VariantModel::class);
         $vehicle = model(VehicleModel::class);
 
@@ -264,5 +266,41 @@ class VariantPhoto extends AdminBaseController
         $photoModel->delete($photo_no);
 
         return redirect()->to("/admin/vehicles/{$vehicle_no}/variants/{$variant_no}/photos")->with('success', 'Image has been deleted successfully');
+    }
+
+    public function reorder($vehicleNo, $variantNo)
+    {
+        $ids = $this->request->getJSON(true)['ids'] ?? [];
+        $db  = db_connect();
+
+        $rows  = $db
+            ->table('photos')
+            ->select('photo_no')
+            ->where('variant_no', $variantNo)
+            ->where('variant_isprimary', 1)
+            ->get()
+            ->getResultArray();
+        $owned = array_map('intval', array_column($rows, 'photo_no'));
+        $ids   = array_map('intval', (array) $ids);
+
+        // the list must contain exactly this variant's photos
+        $sent = $ids;
+        sort($sent);
+        sort($owned);
+        if ($sent !== $owned) {
+            return $this->response->setStatusCode(422);
+        }
+
+        $db->transStart();
+        foreach ($ids as $i => $id) {
+            $db->table('photos')->where('photo_no', $id)->update(['variant_order' => $i + 1]);
+        }
+        $db->transComplete();
+
+        if (! $db->transStatus()) {
+            return $this->response->setStatusCode(500);
+        }
+
+        return $this->response->setJSON(['csrfName' => csrf_token(), 'csrfHash' => csrf_hash()]);
     }
 }
