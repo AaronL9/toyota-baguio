@@ -305,7 +305,7 @@
 
                                 <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/90 via-black/60 to-transparent p-4 pt-16">
                                     <h3 class="text-white font-semibold text-base"><?= $name ?></h3>
-                                    <p class="text-red-400 text-xs font-medium mb-2">Marketing Professional</p>
+                                    <p class="text-red-400 text-xs font-medium mb-2"><?= $agent->agent_position ?></p>
                                     <div class="space-y-1 text-xs text-gray-300">
                                         <p class="truncate"><?= htmlspecialchars($agent->agent_email) ?></p>
                                         <p><?= htmlspecialchars($agent->agent_contact) ?></p>
