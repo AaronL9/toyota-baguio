@@ -265,25 +265,44 @@
 
         <!-- Carousel -->
         <div data-hs-carousel='{
-            "loadingClasses": "opacity-0",
-            "isInfiniteLoop": true,
-            "isAutoPlay": true,
-            "speed": 3500,
-            "isDraggable": true,
-            "slidesQty": { "xs": 1, "sm": 2, "lg": 3 },
-            "dotsItemClasses": "size-2 rounded-full bg-gray-300 cursor-pointer transition-all hs-carousel-active:w-6 hs-carousel-active:bg-red-600"
-        }'
-            class="hs-carousel relative w-full min-w-0 max-w-72 sm:max-w-xl lg:max-w-4xl">
+        "loadingClasses": "opacity-0",
+        "isInfiniteLoop": true,
+        "isAutoPlay": true,
+        "speed": 3500,
+        "isDraggable": true,
+        "slidesQty": { "xs": 1, "sm": 2, "lg": 4 },
+        "dotsItemClasses": "size-2 rounded-full bg-gray-300 cursor-pointer transition-all hs-carousel-active:w-6 hs-carousel-active:bg-red-600"
+    }'
+            class="hs-carousel relative w-full min-w-0 max-w-72 sm:max-w-xl lg:max-w-6xl">
 
             <div class="overflow-hidden">
                 <div class="hs-carousel-body flex flex-nowrap opacity-0 transition-transform duration-700 ease-in-out cursor-grab">
                     <?php foreach ($agents as $agent): ?>
                         <?php $name = htmlspecialchars("{$agent->agent_fname} {$agent->agent_lname}"); ?>
+                        <?php
+                        $name = htmlspecialchars("{$agent->agent_fname} {$agent->agent_lname}");
+                        $initials = htmlspecialchars(mb_strtoupper(
+                            mb_substr($agent->agent_fname ?? '', 0, 1) . mb_substr($agent->agent_lname ?? '', 0, 1)
+                        ));
+                        ?>
                         <div class="hs-carousel-slide px-2 sm:px-3">
                             <div class="group relative w-full aspect-2/3 overflow-hidden rounded-xl bg-gray-100">
-                                <img class="absolute inset-0 size-full object-cover object-top pointer-events-none transition-transform duration-500 group-hover:scale-105"
-                                    src="/img/agents/<?= htmlspecialchars($agent->agent_photo) ?>"
-                                    alt="<?= $name ?>" />
+                                <?php $hasPhoto = !empty($agent->agent_photo); ?>
+
+                                <?php if ($hasPhoto): ?>
+                                    <img class="absolute inset-0 size-full object-cover object-top pointer-events-none transition-transform duration-500 group-hover:scale-105"
+                                        src="/img/agents/<?= htmlspecialchars($agent->agent_photo) ?>"
+                                        alt="<?= $name ?>"
+                                        onerror="this.nextElementSibling.classList.replace('hidden', 'flex'); this.remove();" />
+                                <?php endif; ?>
+
+                                <!-- Fallback: shown only without a working photo -->
+                                <div class="<?= $hasPhoto ? 'hidden' : 'flex' ?> absolute inset-0 items-center justify-center bg-gray-100 pb-24">
+                                    <span class="text-5xl font-light tracking-widest text-gray-400">
+                                        <?= $initials ?>
+                                    </span>
+                                </div>
+
                                 <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/90 via-black/60 to-transparent p-4 pt-16">
                                     <h3 class="text-white font-semibold text-base"><?= $name ?></h3>
                                     <p class="text-red-400 text-xs font-medium mb-2">Marketing Professional</p>
@@ -301,15 +320,19 @@
             <!-- Controls -->
             <div class="mt-6 flex items-center justify-center gap-4">
                 <button type="button" aria-label="Previous"
-                    class="hs-carousel-prev inline-flex size-9 items-center justify-center rounded-full border border-gray-300 text-lg text-gray-900 transition hover:border-red-600 hover:bg-red-600 hover:text-white">
-                    &#8249;
+                    class="hs-carousel-prev inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-gray-300 text-gray-900 transition hover:border-red-600 hover:bg-red-600 hover:text-white">
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m15 18-6-6 6-6" />
+                    </svg>
                 </button>
 
                 <div class="hs-carousel-pagination flex items-center justify-center gap-2"></div>
 
                 <button type="button" aria-label="Next"
-                    class="hs-carousel-next inline-flex size-9 items-center justify-center rounded-full border border-gray-300 text-lg text-gray-900 transition hover:border-red-600 hover:bg-red-600 hover:text-white">
-                    &#8250;
+                    class="hs-carousel-next inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-gray-300 text-gray-900 transition hover:border-red-600 hover:bg-red-600 hover:text-white">
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m9 18 6-6-6-6" />
+                    </svg>
                 </button>
             </div>
         </div>
