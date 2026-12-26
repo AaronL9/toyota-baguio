@@ -14,6 +14,7 @@ class AgentsModel extends Model
         "agent_lname",
         "agent_fname",
         "agent_mname",
+        "agent_position",
         "agent_contact",
         "agent_email",
         "agent_fb",

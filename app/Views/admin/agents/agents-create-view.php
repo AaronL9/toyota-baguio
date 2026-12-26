@@ -67,6 +67,18 @@
         </div>
       </div>
 
+      <!-- Position -->
+      <div>
+        <label for="position" class="block text-sm font-medium mb-2">Position</label>
+        <input
+          type="text"
+          id="position"
+          name="position"
+          maxlength="100"
+          placeholder="e.g. Marketing Professional"
+          class="py-2.5 sm:py-3 px-4 block w-full border border-gray-200 rounded-lg sm:text-sm focus:border-primary-500 focus:ring-primary-500 disabled:opacity-50 disabled:pointer-events-none">
+      </div>
+
       <!-- Contact & Email -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>

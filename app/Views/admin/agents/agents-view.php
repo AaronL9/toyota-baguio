@@ -55,7 +55,7 @@
                       </label>
                     </td>
                     <td x-text="row.agent_fname" class="px-6 py-3 whitespace-nowrap text-sm text-gray-800"></td>
-                    <td x-text="row.agent_mname" class="px-6 py-4 whitespace-nowrap text-sm text-gray-800"></td>
+                    <td x-text="row.agent_position" class="px-6 py-4 whitespace-nowrap text-sm text-gray-800"></td>
                     <td x-text="row.agent_lname" class="px-6 py-3 whitespace-nowrap text-sm text-gray-800"></td>
                     <td x-text="row.agent_contact" class="px-6 py-3 whitespace-nowrap text-sm text-gray-800"></td>
                     <td x-text="row.agent_email" class="px-6 py-3 whitespace-nowrap text-sm text-gray-800"></td>

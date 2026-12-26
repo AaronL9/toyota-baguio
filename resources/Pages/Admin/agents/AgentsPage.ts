@@ -15,6 +15,7 @@ const AgentsIndexApi = z.object({
     agent_lname: z.string(),
     agent_fname: z.string(),
     agent_mname: z.nullable(z.string()),
+    agent_position: z.nullable(z.string()),
     agent_contact: z.nullable(z.string()),
     agent_email: z.nullable(z.string()),
     agent_inactive: z.string()
