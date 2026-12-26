@@ -171,78 +171,114 @@
     </div>
 </section>
 
-<section aria-labelledby="hero-title" class="bg-white text-zinc-900">
+<style>
+    @keyframes hero-settle {
+        from {
+            transform: scale(1.08);
+        }
 
-    <!-- Hero: full width, text left / image right -->
-    <div class="grid bg-zinc-50 lg:grid-cols-12">
+        to {
+            transform: scale(1);
+        }
+    }
 
-        <!-- Text -->
-        <div class="flex flex-col justify-center px-6 py-14 sm:px-12 lg:col-span-5 lg:py-20 xl:px-20">
-            <p class="text-sm font-medium text-zinc-500">Welcome to Toyota Baguio City</p>
+    @keyframes hero-rise {
+        from {
+            opacity: 0;
+            transform: translateY(24px);
+        }
 
-            <h1 id="hero-title"
-                class="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl xl:text-6xl">
-                Driven by <span class="text-red-600">Innovation.</span>
-                <span class="block">Powered by Results.</span>
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes hero-line {
+        from {
+            transform: translateY(105%);
+        }
+
+        to {
+            transform: translateY(0);
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .hero-line {
+            animation: hero-line 1s cubic-bezier(.22, 1, .36, 1) both;
+        }
+
+        .hero-settle {
+            animation: hero-settle 2.4s cubic-bezier(.22, 1, .36, 1) both;
+        }
+
+        .hero-rise {
+            animation: hero-rise .9s cubic-bezier(.22, 1, .36, 1) both;
+        }
+    }
+</style>
+
+<!-- HERO -->
+<section aria-labelledby="hero-title"
+    class="relative flex min-h-[88svh] items-end overflow-hidden bg-zinc-950 text-white">
+
+    <img src="<?= base_url('static/toyota-bg.jpg') ?>" alt="Toyota vehicle at Toyota Baguio City"
+        fetchpriority="high" class="absolute inset-0 h-full w-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/50 to-transparent"></div>
+    <div class="absolute inset-0 hidden bg-gradient-to-r from-zinc-950/70 to-transparent lg:block"></div>
+
+    <div class="relative mx-auto w-full max-w-7xl px-6 pb-16 pt-32 sm:px-12 lg:pb-24">
+        <div x-data="{ shown: false }" x-intersect:enter.once.half="shown = true" :data-shown="shown" class="group/r">
+            <h1 id="hero-title" class="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl xl:text-7xl">
+                <span class="block overflow-hidden pb-1"><span class="block transition-transform duration-1000 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none motion-safe:translate-y-[105%] group-data-[shown=true]/r:translate-y-0">Driven by Innovation.</span></span>
+                <span class="block overflow-hidden pb-1"><span class="block transition-transform duration-1000 delay-150 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none motion-safe:translate-y-[105%] group-data-[shown=true]/r:translate-y-0">Powered by Results.</span></span>
             </h1>
 
-            <p class="mt-6 max-w-md text-base leading-7 text-zinc-600 sm:text-lg">
-                Discover a new perspective on every drive. Your next chapter begins with Toyota Baguio.
+            <p class="mt-6 max-w-lg text-base leading-7 text-zinc-200 sm:text-lg transition-all duration-700 delay-300 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none motion-safe:translate-y-6 motion-safe:opacity-0 group-data-[shown=true]/r:translate-y-0 group-data-[shown=true]/r:opacity-100">
+                Welcome to Toyota Baguio City. Discover a new perspective on every drive.
+                Your next chapter begins here.
             </p>
 
-            <!-- CTAs -->
-            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href="<?= base_url('showroom') ?>"
-                    class="inline-flex items-center justify-center bg-red-600 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2">
-                    Browse vehicles
-                </a>
+            <div class="mt-9 flex flex-col gap-3 sm:flex-row transition-all duration-700 delay-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none motion-safe:translate-y-6 motion-safe:opacity-0 group-data-[shown=true]/r:translate-y-0 group-data-[shown=true]/r:opacity-100">
+                <a href="<?= base_url('showroom') ?>" class="inline-flex min-h-12 items-center justify-center rounded-md px-7 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white bg-red-600 hover:bg-red-700">Browse vehicles</a>
+                <a href="#services" class="inline-flex min-h-12 items-center justify-center rounded-md px-7 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white border border-white/40 hover:bg-white hover:text-zinc-950">View service options</a>
             </div>
-        </div>
-
-        <!-- Image -->
-        <div class="relative min-h-80 sm:min-h-[26rem] lg:col-span-7 lg:min-h-[600px]">
-            <img src="<?= base_url('static/toyota-bg.jpg') ?>"
-                alt="Toyota vehicle at Toyota Baguio City"
-                fetchpriority="high"
-                class="absolute inset-0 h-full w-full object-cover object-center">
         </div>
     </div>
 </section>
 
-<br />
-<br />
+<!-- SERVICE -->
+<section id="services" aria-labelledby="service-title" class="scroll-mt-20 bg-zinc-950 text-white">
+    <div class="mx-auto grid max-w-7xl items-center gap-8 px-6 py-20 sm:px-12 lg:grid-cols-12 lg:gap-12 lg:py-28">
 
-<!-- SERVICE SECTION -->
-<section id="services" aria-labelledby="service-title" class="bg-zinc-900 text-white">
-    <div class="grid lg:grid-cols-12">
-
-        <!-- Image (left on desktop, first on mobile) -->
-        <div class="relative min-h-72 sm:min-h-96 lg:col-span-7 lg:min-h-[560px]">
-            <img src="<?= base_url('static/maintenance-GiBGTARx.jpg') ?>"
-                alt="Toyota Service Center"
-                loading="lazy"
-                class="absolute inset-0 h-full w-full object-cover object-center">
+        <!-- Photo: square corners, all four sides fade to black -->
+        <div x-data="{ shown: false }" x-intersect:enter.once="shown = true" :data-shown="shown"
+            class="group/r lg:col-span-7">
+            <div class="relative overflow-hidden transition-opacity duration-[1400ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none motion-safe:opacity-0 group-data-[shown=true]/r:opacity-100">
+                <img src="<?= base_url('static/maintenance-GiBGTARx.jpg') ?>" alt="Toyota Service Center"
+                    loading="lazy"
+                    class="aspect-[4/3] w-full object-cover transition-transform duration-[2000ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none motion-safe:scale-110 group-data-[shown=true]/r:scale-100">
+                <div class="absolute inset-0 bg-[linear-gradient(to_right,#09090b,transparent_20%,transparent_80%,#09090b)]"></div>
+                <div class="absolute inset-0 bg-[linear-gradient(to_bottom,#09090b,transparent_22%,transparent_78%,#09090b)]"></div>
+            </div>
         </div>
 
         <!-- Text -->
-        <div class="flex flex-col justify-center px-6 py-14 sm:px-12 lg:col-span-5 lg:py-20 xl:px-20">
-            <h2 id="service-title"
-                class="text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl xl:text-5xl">
-                Schedule Toyota Service
+        <div x-data="{ shown: false }" x-intersect:enter.once.half="shown = true" :data-shown="shown" class="group/r lg:col-span-5">
+            <h2 id="service-title" class="text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl xl:text-5xl">
+                <span class="block overflow-hidden pb-1"><span class="block transition-transform duration-1000 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none motion-safe:translate-y-[105%] group-data-[shown=true]/r:translate-y-0">Schedule</span></span>
+                <span class="block overflow-hidden pb-1"><span class="block transition-transform duration-1000 delay-150 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none motion-safe:translate-y-[105%] group-data-[shown=true]/r:translate-y-0">Toyota Service</span></span>
             </h2>
 
-            <p class="mt-6 max-w-md text-base leading-7 text-zinc-300 sm:text-lg">
+            <p class="mt-6 max-w-md text-base leading-7 text-zinc-300 sm:text-lg transition-all duration-700 delay-300 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none motion-safe:translate-y-6 motion-safe:opacity-0 group-data-[shown=true]/r:translate-y-0 group-data-[shown=true]/r:opacity-100">
                 Keep your Toyota running at peak performance with our expert maintenance services.
                 Schedule your appointment online and experience professional care from certified technicians.
             </p>
 
-            <div class="mt-8">
-                <a href="<?= base_url('schedule') ?>"
-                    class="group inline-flex min-h-12 items-center justify-center gap-4 bg-red-600 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-900">
-                    <span>Schedule Maintenance</span>
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                        class="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <div class="mt-9 transition-all duration-700 delay-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none motion-safe:translate-y-6 motion-safe:opacity-0 group-data-[shown=true]/r:translate-y-0 group-data-[shown=true]/r:opacity-100">
+                <a href="<?= base_url('schedule') ?>" class="inline-flex min-h-12 items-center justify-center rounded-md px-7 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white bg-red-600 hover:bg-red-700 group gap-4">Schedule Maintenance
+                    <svg class="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
                     </svg>
                 </a>
